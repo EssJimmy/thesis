@@ -1,0 +1,69 @@
+\begin{thebibliography}{10}
+
+\bibitem{robotnik}
+Robotnik, ``History of robots and robotics,'' Noviembre 2021.
+\newblock https://robotnik.eu/history-of-robots-and-robotics.
+
+\bibitem{Abe2021ABENICS:Meshings}
+K.~Abe, K.~Tadakuma, and R.~Tadakuma, ``{ABENICS: Active ball joint mechanism with three-DoF based on spherical gear meshings},'' {\em IEEE Transactions on Robotics}, vol.~37, no.~5, 2021.
+
+\bibitem{Ospina2014}
+A.~V. Ospina, D.~C. Pedreros, and {\'{A}}.~P. García, ``Criterios para la implementación del estándar v-modell xt,'' tech. rep., Fundación Universitaria de Ciencias de la Salud, 2014.
+\newblock http://hdl.handle.net/10819/2311.
+
+\bibitem{Zou2023AManipulators}
+Z.~Zou, ``{A general method for the manipulability analysis of serial robot manipulators},'' {\em International Journal of Advanced Robotic Systems}, vol.~20, no.~6, 2023.
+
+\bibitem{Abdor-Sierra2022AManipulators}
+J.~A. Abdor-Sierra, E.~A. Merch{\'{a}}n-Cruz, and R.~G. Rodr{\'{i}}guez-Ca{\~{n}}izo, ``{A comparative analysis of metaheuristic algorithms for solving the inverse kinematics of robot manipulators},'' {\em Results in Engineering}, vol.~16, 2022.
+
+\bibitem{Sapkota2024ComparingEnvironments}
+R.~Sapkota, D.~Ahmed, and M.~Karkee, ``{Comparing YOLOv8 and Mask R-CNN for instance segmentation in complex orchard environments},'' {\em Artificial Intelligence in Agriculture}, vol.~13, 2024.
+
+\bibitem{ultralytics}
+Ultralytics, ``Instance segmentation,'' tech. rep., Ultralytics, 2025.
+\newblock https://docs.ultralytics.com/tasks/segment/.
+
+\bibitem{ufactory850}
+UFACTORY, ``Ufactory 850.''
+\newblock https://www.ufactory.cc/ufactory-850/.
+
+\bibitem{realsense}
+Intel, ``Depth camera d435i.''
+\newblock https://www.intelrealsense.com/depth-camera-d435i/.
+
+\bibitem{OMahony2020DeepVision}
+N.~O’Mahony, S.~Campbell, A.~Carvalho, S.~Harapanahalli, G.~V. Hernandez, L.~Krpalkova, D.~Riordan, and J.~Walsh, ``{Deep Learning vs. Traditional Computer Vision},'' in {\em Advances in Intelligent Systems and Computing}, vol.~943, 2020.
+
+\bibitem{Hafiz2020AArt}
+A.~M. Hafiz and G.~M. Bhat, ``{A survey on instance segmentation: state of the art},'' {\em International Journal of Multimedia Information Retrieval}, vol.~9, no.~3, 2020.
+
+\bibitem{jetson}
+NVIDIA, ``Jetson orin nano super developer kit.''
+\newblock https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/.
+
+\bibitem{dof-nmx-812}
+G.~F. de~México, ``Declaratoria de vigencia de la norma mexicana nmx-j-813-2-ance-2021.,'' Diciembre 2021.
+\newblock https://www.dof.gob.mx/nota\_detalle.php?codigo=5639327\&-fecha=24/12/2021\#gsc.tab=0.
+
+\bibitem{jangir2022look}
+R.~Jangir, N.~Hansen, S.~Ghosal, M.~Jain, and X.~Wang, ``Look closer: Bridging egocentric and third-person views with transformers for robotic manipulation,'' {\em IEEE Robotics and Automation Letters}, pp.~1--1, 2022.
+
+\bibitem{Vrochidou2022ComputerTractors}
+E.~Vrochidou, D.~Oustadakis, A.~Kefalas, and G.~A. Papakostas, ``{Computer Vision in Self-Steering Tractors},'' 2022.
+
+\bibitem{Zhou2023UnmannedSurvey}
+K.~Zhou, Z.~Wang, Y.~Q. Ni, Y.~Zhang, and J.~Tang, ``{Unmanned aerial vehicle-based computer vision for structural vibration measurement and condition assessment: A concise survey},'' 2023.
+
+\bibitem{Lamothe2022ALiterature}
+M.~Lamothe, Y.~G. Gu{\'{e}}h{\'{e}}neuc, and W.~Shang, ``{A Systematic Review of API Evolution Literature},'' 2022.
+
+\bibitem{grpc}
+gRPC Google~at team, ``About grpc,'' tech. rep., Google, 2025.
+\newblock https://grpc.io/about/.
+
+\bibitem{claude}
+Anthropic, ``Se utilizó claude sonnet 4.5 asistente de redacción para generación de ideas.''
+\newblock claude.ai.
+
+\end{thebibliography}

@@ -1,0 +1,33 @@
+\chapter{Apéndices} \label{appendix}
+
+\section{Preparación del entorno de trabajo}
+Debido a que la computadora Jetson Orin Nano viene por defecto sin sistema operativo ni controladores de ningún tipo, es necesario realizar el \textit{flasheo} de la unidad para cargar funcionalidad básica a la computadora. Para esto necesitamos de dos cosas, una computadora independiente con sistema operativo \textit{ubuntu 20.04 LTS} o \textit{ubuntu 22.04 LTS} y un medio de almacenamiento, ya sea una tarjeta SD UHS-I V30 o un SSD M.2 Gen4x4 de tamaño 2230 o 2280, deberán ser de al menos 64GB de almacenamiento. Una vez teniendo estos dos pasamos al proceso de \textit{flasheo}.
+
+Empezamos instalando la utileria \textit{sdkmanager} de \textit{NVIDIA} en la computadora, esta se puede descargar directamente de su página \textit{web}, la instalamos mediante el comando ``\textit{sudo dpkg $-i$ sdkmanager-$\left[ version \right] $.deb}``. Mientras se instala procedemos a instalar nuestro medio de almacenamiento preferido en la computadora, estos se encuentran en la parte inferior de la tarjeta. Una vez instalado, tomamos tendremos que poner la computadora en modo de recuperación forzada, esto lo hacemos puenteando el pin 3 (\textit{forced\_recovery}) y 4 (\textit{GND}) que se encuentra debajo del disipador de la computadora. Procedemos a conectar mediante el USB-C de la computadora \textit{Jetson} a nuestra computadora con ubuntu y conectamos la alimentación de la computadora \textit{Jetson} después. Abrimos \textit{sdkmanager} y seguimos las instrucciones de \textit{NVIDIA}, puede que pida un inicio de sesión, en este caso, deberá crearse una cuenta en el portal de desarrolladores de \textit{NVIDIA} para continuar los siguientes pasos.
+
+Una vez se pueda acceder al menú principal de \textit{sdkmanager} se deberá seleccionar la versión del sistema operativo a utilizar, la más reciente (a la fecha de escritura de este documento) y la utilizada en este proyecto es la versión 6.2, al seleccionarlo se le presentaran instalaciones opcionales, en el caso de este proyecto se usaron todas las opciones adicionales, ya que tenían que ver con librerías de visión por computadora. Después de seleccionar todo lo anterior, iniciará la instalación y montado del sistema operativo, dependiendo en la conexión de internet y otros factores será lo que tardará en realizar este proceso, no se deberá dejar demasiado desatendida la computadora, ya que habrá un punto en el que se le pedirá al usuario que ingrese sus credenciales para iniciar sesión en la computadora (usuario y contraseña). Terminado el proceso, se puede quitar el puente colocado anteriormente y conectarse a la computadora normalmente mediante la interfaz \textit{DisplayPort} y los puertos USB.
+
+\section{Código implementado}
+\noindent Debido a motivos de formato, en vez de incluir el código de las diferentes implementaciones aquí, se incluye un \textit{link} al repositorio de \textit{GitHub} público en el que está guardado, esto por temas de legibilidad del lector final.
+
+\begin{itemize}
+    \item Sistema de comunicación: \url{https://github.com/EssJimmy/thesis/tree/main/grpc\_cv\_service}
+    \item Sistema de visión por computadora: \url{https://github.com/EssJimmy/thesis/tree/main/realsense}
+    \item Implementación final: \url{https://github.com/EssJimmy/thesis/tree/main/ufactory}
+\end{itemize}
+
+
+\section{Pruebas implementadas}
+\noindent Similar a la sección anterior, se incluyen \textit{links} al repositorio de \textit{GitHub} público donde se encuentran las pruebas.
+
+\begin{itemize}
+    \item Sistema de comunicación: \url{https://github.com/EssJimmy/thesis/tree/main/grpc\_cv\_service/tests}
+    \item Sistema de visión por computadora: \url{https://github.com/EssJimmy/thesis/tree/main/realsense/tests}
+\end{itemize}
+
+\noindent Para mayor facilidad, se incluye también un código QR a la página principal del repositorio antes mencionado.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Imagenes/qrcode.png}
+\end{figure}

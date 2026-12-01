@@ -1,0 +1,51 @@
+\chapter{Introducción} \label{intro_chapter}
+
+\noindent En este capítulo se describe de la situación, contexto, causas y metodología a seguir para llegar a la solución y concluir con el objetivo de la tesis. Se provee el contexto y estado del arte actual de los elementos relacionados con el proyecto, como lo son robots manipuladores, teoría de control y visión por computadora.
+
+\section{Contexto}
+\noindent Con la tecnología volviéndose más avanzada y al mismo tiempo más asequible, aquello que solíamos pensar como algo constante dentro de los procesos ingenieriles se convierte en obsoleto visto desde el punto de vista de la vanguardia.
+Uno de los avances más significativos se ha dado en el área de la robótica, más específicamente en los manipuladores. Según la empresa Robotnik \cite{robotnik}, en 1954 se desarrolla el primer robot manipulador en Estados Unidos, el robot Unimate. Dicho robot era un manipulador hidráulico programable de 5 grados de libertad capaz de realizar tareas repetitivas y peligrosas, como la carrocería de un automóvil. A partir de ahí, la mejora de estos robots se vuelve exponencial, con cada año teniendo más y mejores robots para mil y un tareas diferentes.
+
+Todo robot manipulador está conformado por el \textit{hardware}, que se refiere a las diferentes articulaciones y los eslabones que conforman al manipulador, y el \textit{software} ---el sistema de control del dispositivo--- que se encarga de decirle cómo moverse efectivamente, así como, cómo puede evitar ciertas irregularidades en el modelo matemático que pueden generar problemas.
+Con base en esto, los modelos básicos de un sistema de control, compuestos por actuadores, sensores y plantas, se encuentran siendo reemplazados por variantes más nuevas, que nos ayudan tanto a la tarea de control, como a la de convergencia y precisión, un ejemplo sencillo de esto lo observamos en la \textbf{figura \ref{control}}.
+ 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Imagenes/basic_controller.png}
+    \caption{Sistema de control básico.}
+    \label{control}
+\end{figure}
+
+\noindent Con cada día, la investigación en teoría de control se hace más fuerte, y nacen más y mejores controladores que antes. Por otro lado, de los actuadores se encarga la ingeniería mecánica, los avances en esta hacen que se puedan construir mejores actuadores, más fácilmente y con funciones que nunca nos hubiéramos imaginado, como el movimiento en múltiples dimensiones de una sola articulación \cite{Abe2021ABENICS:Meshings}. 
+
+Aunque el avance en la calidad y eficiencia de los sensores es notable, las limitaciones de estos son claras. El problema en particular es que es imposible poner sensores en todos los lados de un robot o de una celda robótica y, aunque fuera posible, la cantidad de información generada por dichos sensores es demasiada para ser procesada eficazmente dentro de un entorno donde cada proceso está perfectamente cronometrado para alcanzar la máxima eficiencia.
+
+\section{Objetivo}
+\noindent El objetivo de este trabajo es desarrollar un \textit{software} de reconocimiento de imágenes por visión por computadora que pueda detectar una pieza (geometrías regulares genéricas de un entorno industrial), su distancia y posición, dentro de un campo basado en un sistema de cámaras para auxiliar a un robot en la planificación de trayectorias, teniendo como objetivo final el ingresar una trayectoria deseada al robot de una celda robótica sin necesidad de intervención humana o de sensores. No se busca el proponer este sistema como una mejora a los sistemas de control tradicionales y modernos de las celdas robóticas, sino como una alternativa para entornos en dónde se vuelve tediosa la tarea de cambiar la señal deseada o en dónde esta tarea tiene que ser replicada en muchos robots.
+
+En el desarrollo de la investigación se debe definir qué es la visión por computadora y sus avances en el reconocimiento de imágenes, describir los diferentes sistemas de cámaras y sus componentes, evaluar los sistemas de cámaras para concluir el mejor tipo a implementar para el proyecto, y, al final, poder comunicar la información a un robot manipulador para su aprovechamiento.
+
+\section{Metodología}
+
+\noindent El proyecto se lleva a cabo bajo el método-V XT, estándar desarrollado por la Administración Federal Alemana como método de gestión de proyectos. El método está formado por 2 partes (\textbf{figura \ref{vmodel}}), la primera consiste en la descripción de las actividades y los resultados que se producen durante el desarrollo de software, llamada “corriente de especificación”; la segunda, conocida como “corriente de pruebas”, se encarga de asegurarse que el sistema funcione correctamente en tres niveles: unitario, integrado y de sistema \cite{Ospina2014}. Para la parte robótica se tomarán en cuenta el método para análisis de manipulabilidad propuesto por Zou \cite{Zou2023AManipulators} y los resultados obtenidos por Abdor, Merchán y Rodríguez acerca de los métodos para obtención de las cinemáticas inversas de un robot \cite{Abdor-Sierra2022AManipulators}, así como los resultados obtenidos por Sapkota, Ahmed y Karkee \cite{Sapkota2024ComparingEnvironments} para la elección de una plataforma de sistema de visión por computadora.
+
+\begin{figure}[ht]
+    \begin{center}
+    \includegraphics[scale=0.5]{Imagenes/vmodellxt.png}
+    \caption{Método-V XT de acuerdo con Ospina, Pedreros y García \cite{Ospina2014}.}
+    \label{vmodel}
+    \end{center}
+\end{figure}
+
+\section{Organización del documento}
+
+\noindent El documento está estructurado de la siguiente forma:
+
+\begin{itemize}
+    \item\textbf{Introducción: }descripción de la situación, contexto, causas y metodología a seguir para llegar a la solución y concluir con el objetivo de la tesis.
+    \item\textbf{Análisis del problema: }características generales que debe cumplir la tesis, así como las restricciones que presenta para el desarrollo, algunos trabajos que realizan una función similar y las principales diferencias que presenta la tesis con respecto a los trabajos relacionados.
+    \item\textbf{Definición del sistema a implementar: }detalles de la arquitectura bajo la cual funciona el sistema desarrollado, así como diferentes formas de implementar la solución y los distintos estándares utilizados en el sistema. 
+    \item\textbf{Propuesta de solución al sistema: }descripción de los principales componentes, la implementación y diseño del sistema, así como las especificaciones de \textit{software} y \textit{hardware} utilizado para cumplir con el objetivo de la tesis. 
+    \item\textbf{Pruebas y resultados: } pruebas acerca de viabilidad del proyecto, las configuraciones realizadas y el cumplimento de los requerimientos planteados al inicio. 
+    \item\textbf{Conclusiones: } obtenidas del trabajo y los resultados obtenidos, así como observaciones a trabajos futuros que se pueden realizar y optimización del proyecto.
+\end{itemize}

@@ -1,0 +1,89 @@
+\chapter{Diseño} \label{design_chapter}
+\noindent En este capítulo se describe la arquitectura de la solución para el problema, así como posible soluciones alternativas. Se empieza dividiendo el diseño completo en tres grandes secciones: la visión por computadora, el robot y la unión de ambos componentes.
+
+La primera sección consiste desde la obtención de imágenes desde el sistema de cámaras, hasta el envío de la trayectoria deseada caracterizada al robot. La segunda se compone de la toma de datos externa al robot, y su aprovechamiento para el planeamiento del camino que deberá tomar el robot. Por último, para la unión de ambas partes se crea un API asincrónico que pueda atender las necesidades del robot y de la cámara al mismo tiempo, manteniendo la precisión y los tiempos óptimas.
+
+\section{Arquitectura}
+\noindent La solución del problema planteado en la introducción involucra la definición del concepto \textit{campo virtual}.
+
+\begin{definition}[Campo virtual]
+    Un campo virtual es un espacio físico definido por las imágenes captadas en tiempo real por un sistema de cámaras y delimitado por el rango de movimiento de un robot (\textbf{figura \ref{virtual_field}}), dicho espacio tiene como características principales el ser un segmento del entorno en donde el robot es capaz de conocer la posición, características geométricas, y, si es alcanzable\footnote{Por alcanzable nos referimos a aquel objeto que se encuentre dentro del rango de operación del robot.} o no un objeto.
+\end{definition}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Imagenes/virtual_field.png}
+    \caption{Representación de un campo virtual.}
+    \label{virtual_field}
+\end{figure}
+
+\noindent La solución que se diseña en este capítulo describe la implementación de un campo virtual.
+
+\subsection{Sistema de visión por computadora}
+\noindent El sistema consistirá de al menos dos cámaras, una de estas la cámara RealSense para medición de distancias, que irá montada en el robot. El punto de tener dos cámaras es el poder observar múltiples puntos de vista para el robot, para el caso de que una pieza pudiese ubicarse fuera del alcance de la cámara montada en el robot. La figura \textbf{\ref{vision}} muestra un diagrama básico de cómo funcionaría el sistema:
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{Imagenes/vision.png}
+    \caption{Diagrama del sistema de visión por computadora propuesto.}
+    \label{vision}
+\end{figure}
+
+\noindent Para el montaje de la cámara RealSense se diseñó una placa para anclaje al efector final del robot en \textit{SolidWorks}. Se tomó inspiración de un producto similar desarrollado por el fabricante del robot para el diseño final propuesto en la \textbf{figura \ref{placa-solid}}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Imagenes/solid_mount.png}
+    \caption{Placa de montaje, diseño en SolidWorks.}
+    \label{placa-solid}
+\end{figure}
+
+\noindent Del diseño, se realizó una pieza impresa en 3D (\textbf{figura \ref{placa-3d}}) para asegurarse que las dimensiones hicieran sentido y la cámara no se encontrase con obstáculos de visibilidad.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Imagenes/td_mount.jpg}
+    \caption{Placa de montaje, impresión en 3D.}
+    \label{placa-3d}
+\end{figure}
+
+\noindent Este sistema funcionará como una rutina asincrónica al controlador del robot, garantizando una actualización rápida de los datos observados, además de correcciones en tiempo real de las trayectorias del robot.
+
+Ambas cámaras estarán conectadas a la computadora Jetson, que se encargará de obtener la posición, distancia, y ubicación de las imágenes capturadas por las cámaras. El modelo de visión por computadora YOLO11-seg se encargará de la segmentación de imágenes para que la trayectoria sea finalmente enviada al robot.
+
+\subsubsection{Modelo de segmentación de imágenes.}
+\noindent El modelo YOLO11-seg contiene varios submodelos que incrementan o decrementan el número de parámetros para una mejor o peor precisión, alterando de manera directa el tiempo de segmentación \cite{ultralytics}, por lo que se incluirá una sección en el capítulo de pruebas y resultados y se detallará como afectan estos parámetros al sistema completo. Además, se incluirá en las conclusiones y discusión cuál fue el modelo óptimo para el  sistema.
+
+\subsection{Robot}
+\noindent Como ya se había discutido en la introducción, un sistema de control básico funciona con una trayectoria deseada ---que provee la señal para mover el sistema---, actuadores ---que se encargan de hacer los movimientos necesarios---, y sensores ---que proveen retroalimentación para asegurarse que la tarea sea completada con éxito---. En este trabajo se propone una modificación de dicho esquema tradicional, mejor demostrado en la figura \ref{robotsist}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Imagenes/robotsist.png}
+    \caption{Sistema de control modificado para la implementación.}
+    \label{robotsist}
+\end{figure}
+
+\noindent La diferencia fundamental con el sistema tradicional cae en la modificación constante de la señal de la trayectoria deseada mediante el sistema de visión por computadora, por lo que las correcciones del movimiento serán mucho más significativas comparadas con el modelo tradicional.
+
+Es necesario aclarar que nunca se hace una modificación al controlador precargado en el robot, este trabajo no es sobre controladores sino sobre trayectorias. Subsecuentes menciones a un sistema de control se refieren al sistema completo demostrado en la figura \ref{robotsist}.
+
+Se realizó un análisis de manipulabilidad basado en el método publicado por Zou \cite{Zou2023AManipulators} utilizando los parámetros propuestos por el fabricante \cite{ufactory850}.
+
+\subsection{API asincrónico}
+\noindent El API \cite{Lamothe2022ALiterature} consistirá de un servidor centralizado basado en gRPC \cite{grpc} que se encargue de llamar y atender a las rutinas del sistema de cámaras y del robot, que servirán como clientes, descrito en la \textbf{figura \ref{grpc-scheme}}.  Además, tendrá que interconectar los resultados provistos por los dos lados para asegurarse que el sistema completo funcione de manera correcta.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Imagenes/grpc.png}
+    \caption{Descripción del esquema cliente-servidor del API.}
+    \label{grpc-scheme}
+\end{figure}
+
+Además de funcionar bajo la arquitectura cliente-servidor, se utilizará la arquitectura \textit{request-response} para permitir el intercambio de información entre los dos sistemas de manera eficiente. Para esto, el sistema de control del robot realiza una petición al servidor central, esta puede ser acerca de la detección de una pieza o acerca de la distancia a dicho objeto, pues el sistema de visión ofrece una respuesta según lo que haya detectado. El sistema de control del robot siempre pedirá información y el sistema de visión la entregará, nunca viceversa.
+
+\subsection{Plan de trabajo}
+\noindent Se propone un plan de trabajo que contemple las siguientes etapas como puntos clave del proyecto. Primero, el desarrollo e implementación del sistema de visión por computadora con segmentación de imágenes, lo que permite definir los modelos plausibles dentro del rango de tiempo de procesamiento establecido, además de dar forma y estructura al proyecto. Segundo, la conexión y manipulación del robot mediante el mismo esquema de programación que el sistema de visión por computadora. Por último, un API \cite{Lamothe2022ALiterature} de interconexión entre los dos sistemas, que permita interconectar los dos sistemas entre sí, traduciendo los datos obtenidos por el sistema de visión por computadora a movimientos del robot.
+
+\section{Soluciones alternativas}
+\noindent Se está analizando una solución asincrónica que puede corregir su trayectoria en tiempo real, pero también se podría implementar una rutina sincrónica, que detectaría una pieza y enviaría su información al robot, pero no proveería de alteraciones a la trayectoria después de ello. Se trata de una solución más sencilla, debido a que el robot tiene que esperar a la cámara y viceversa. Los dos sistemas funcionan individualmente y se comunican mediante un API, cuando la cámara detecta una pieza alcanzable, termina su rutina y envía la trayectoria a dicha pieza, entonces empieza la rutina del robot con la información provista por la cámara a través del API. 

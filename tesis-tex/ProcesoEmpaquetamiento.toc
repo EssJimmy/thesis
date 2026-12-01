@@ -1,0 +1,56 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {chapter}{\numberline {1}Introducción}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Contexto}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Objetivo}{3}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Metodología}{4}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Organización del documento}{5}{section.1.4}%
+\contentsline {chapter}{\numberline {2}Análisis}{6}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Requerimientos}{6}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Restricciones}{7}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Restricciones del robot}{8}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Restricciones de las cámaras}{8}{subsection.2.2.2}%
+\contentsline {subsubsection}{\textit {Software} de reconocimiento de objetos}{9}{section*.4}%
+\contentsline {subsection}{\numberline {2.2.3}Restricciones de las piezas}{10}{subsection.2.2.3}%
+\contentsline {subsection}{\numberline {2.2.4}Restricciones de computabilidad}{10}{subsection.2.2.4}%
+\contentsline {subsection}{\numberline {2.2.5}Restricciones de seguridad}{11}{subsection.2.2.5}%
+\contentsline {section}{\numberline {2.3}Trabajos relacionados}{11}{section.2.3}%
+\contentsline {chapter}{\numberline {3}Diseño}{13}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Arquitectura}{13}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Sistema de visión por computadora}{15}{subsection.3.1.1}%
+\contentsline {subsubsection}{Modelo de segmentación de imágenes.}{17}{section*.5}%
+\contentsline {subsection}{\numberline {3.1.2}Robot}{18}{subsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.1.3}API asincrónico}{19}{subsection.3.1.3}%
+\contentsline {subsection}{\numberline {3.1.4}Plan de trabajo}{20}{subsection.3.1.4}%
+\contentsline {section}{\numberline {3.2}Soluciones alternativas}{20}{section.3.2}%
+\contentsline {chapter}{\numberline {4}Implementación}{21}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Especificaciones del \textit {software} y \textit {hardware}}{21}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}\textit {Software}}{21}{subsection.4.1.1}%
+\contentsline {subsubsection}{JetPack}{22}{section*.6}%
+\contentsline {subsection}{\numberline {4.1.2}\textit {Hardware}}{23}{subsection.4.1.2}%
+\contentsline {subsubsection}{\textit {Jetson Orin Nano Super Developer Kit}}{23}{section*.7}%
+\contentsline {subsubsection}{UFACTORY 850}{24}{section*.8}%
+\contentsline {subsubsection}{Intel RealSense \textit {Depth Camera} D435i}{26}{section*.9}%
+\contentsline {section}{\numberline {4.2}Descripción completa de la solución}{27}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Sistema de visión por computadora con segmentación de imágenes}{27}{subsection.4.2.1}%
+\contentsline {subsubsection}{\textit {normal\_camera.py}}{29}{section*.10}%
+\contentsline {subsubsection}{\textit {depth\_camera.py}}{30}{section*.11}%
+\contentsline {subsection}{\numberline {4.2.2}Sistema de control del robot manipulador}{33}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Sistema de comunicación}{34}{subsection.4.2.3}%
+\contentsline {section}{\numberline {4.3}Consideraciones en la implementación}{35}{section.4.3}%
+\contentsline {chapter}{\numberline {5}Pruebas y resultados}{37}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Pruebas unitarias}{37}{section.5.1}%
+\contentsline {subsection}{\numberline {5.1.1}Pruebas del sistema de medición de distancias}{38}{subsection.5.1.1}%
+\contentsline {subsection}{\numberline {5.1.2}Pruebas del sistema de segmentación de objetos}{38}{subsection.5.1.2}%
+\contentsline {subsection}{\numberline {5.1.3}Pruebas del sistema de movimiento del robot}{39}{subsection.5.1.3}%
+\contentsline {subsection}{\numberline {5.1.4}Pruebas del API de interconexión}{40}{subsection.5.1.4}%
+\contentsline {section}{\numberline {5.2}Pruebas de integración}{41}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Prueba del sistema de visión por computadora}{41}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Prueba de comunicación entre sistemas}{43}{subsection.5.2.2}%
+\contentsline {section}{\numberline {5.3}Prueba del sistema completo}{45}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Discusión}{47}{section.5.4}%
+\contentsline {chapter}{\numberline {6}Conclusiones}{49}{chapter.6}%
+\contentsline {chapter}{\numberline {A}Apéndices}{53}{chapter.A}%
+\contentsline {section}{\numberline {A.1}Preparación del entorno de trabajo}{53}{section.A.1}%
+\contentsline {section}{\numberline {A.2}Código implementado}{54}{section.A.2}%
+\contentsline {section}{\numberline {A.3}Pruebas implementadas}{55}{section.A.3}%
+\contentsline {chapter}{Referencias}{56}{appendix*.12}%

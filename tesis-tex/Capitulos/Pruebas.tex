@@ -1,0 +1,150 @@
+\chapter{Pruebas y resultados} \label{results_chapter}
+
+\noindent En este capítulo se describen los resultados obtenidos en cada parte de la implementación de la solución así como las pruebas realizadas y los resultados de éstas con el fin de proporcionar la información adecuada para saber si se cumplieron los requerimientos de esta tesis. 
+
+De acuerdo a la metodología planteada en el inicio, se realizaron primero pruebas unitarias de cada sistema, luego pruebas de integración entre los elementos que componen a los sistemas y por último una prueba completa del sistema.
+
+\section{Pruebas unitarias}
+\noindent Las pruebas unitarias consistieron en evaluar los componentes más básicos de cada sistema, los cuales son:
+
+\begin{itemize}
+    \item La medición de distancias
+    \item La segmentación de objetos
+    \item El movimiento propio del robot
+    \item El intercambio de datos de manera correcta
+\end{itemize}
+
+\subsection{Pruebas del sistema de medición de distancias}
+\noindent Se crearon dos pruebas principales del sistema de visión por computadora, la prueba de medición de distancias y la prueba de segmentación de objetos. La primera (\textbf{figura \ref{dist-test}}) consistió en poder obtener la información de la cámara \textit{RealSense D435i} en un entorno de \textit{python} y poder acceder a ella en tiempo real. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Imagenes/depth_test.png}
+    \caption{Prueba de medición de distancias.}
+    \label{dist-test}
+\end{figure}
+
+\subsection{Pruebas del sistema de segmentación de objetos}
+
+\noindent La segunda prueba (\textbf{figura \ref{seg-test}}) consistió en que la segmentación de objetos pudiese reconocer y destacar los contornos de diferentes objetos, para ello, se utilizó un modelo preentrenado por \textit{ultralytics} para esta prueba, ya que era un modelo con resultados medidos y comprobables.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Imagenes/seg_test.png}
+    \caption{Prueba del sistema de segmentación de objetos.}
+    \label{seg-test}
+\end{figure}
+
+\noindent Se pudo acceder y configurar la cámara de medición de distancias sin ningún problema en \textit{python}, también el modelo de segmentación de objetos se comportó según las especificaciones de \textit{ultralytics} \cite{ultralytics}.
+
+\subsection{Pruebas del sistema de movimiento del robot}
+
+\noindent El sistema de movimiento del robot fue probado de una manera muy sencilla: se utilizó \textit{python} y la librería \textit{xarm-python-sdk} (proporcionada por UFACTORY) para esto. Se realizaron distintos movimientos con el robot que lo pusieran en posiciones comunes que se ocuparían en el proyecto, un ejemplo de estas posiciones comunes es la figura \ref{robot_test}, que se refiere a la posición inicial para la segmentación de objetos.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Imagenes/pos_init.png}
+    \caption{Robot en posición para iniciar el sistema de video.}
+    \label{robot_test}
+\end{figure}
+
+\subsection{Pruebas del API de interconexión}
+\noindent La prueba del API de interconexión fue una simple prueba de conexión y de respuesta (\textbf{figura \ref{grpc_api_test}}), lo único que se buscó es que el servidor funcionara correctamente y que los datos que se envían del servidor al cliente sean los correctos.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Imagenes/grpc_api_test.png}
+    \caption{Prueba básica de interconexión entre el servidor y el cliente.}
+    \label{grpc_api_test}
+\end{figure}
+
+\noindent La prueba fue exitosa y no hubo ningún problema en la conexión entre el cliente y el servidor.
+
+\section{Pruebas de integración}
+\noindent Se evaluaron dos aspectos en esta sección, la integración del modelo de segmentación de objetos con la medición de distancias, y, la integración del sistema completo de visión por computadora con el API de interconexión.
+
+\subsection{Prueba del sistema de visión por computadora}
+\noindent Estas pruebas se centraron en demostrar que la segmentación de objetos funcionase correctamente en conjunto con la cámara RealSense, así como que pudiese distinguir entre objetos alcanzables (\textbf{figura \ref{prueba_fullcv}}) y no alcanzables (\textbf{figura \ref{prueba_fullcvnd}}) en un tiempo dentro de los parámetros especificados en el capítulo de análisis de este documento.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Imagenes/prueba_fullcv.jpg}
+    \caption{Sistema detectando un objeto alcanzable.}
+    \label{prueba_fullcv}
+\end{figure}
+
+\noindent La imagen anterior demuestra que el sistema no tiene ningún problema en captar objetos y sus contornos, además se demuestra su distancia en el mapa de calor. El punto rojo que se observa es la distancia a donde el robot deberá moverse y tomar el objeto, dicho punto está calculado dinámicamente y se mantiene persistente en un rango de 5 a 6 pixeles, siempre y cuando el objeto no se mueva. Dicho rango es debido a las fluctuaciones del contorno delimitante del objeto.
+
+En la siguiente imagen se muestra que, a pesar de no tener objetos alcanzables, el sistema persiste con la segmentación de un objeto siempre y cuando no salga del marco, el cambio en el mapa de calor también es notable, al ir de todos amarillos y naranjas a un rojo oscuro, simbolizando la lejanía de dicho objeto.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Imagenes/prueba_fullcvnd.jpg}
+    \caption{Sistema sin objetos alcanzables.}
+    \label{prueba_fullcvnd}
+\end{figure}
+
+\subsection{Prueba de comunicación entre sistemas}
+\noindent Esta es la última prueba de integración del proyecto, y es donde se evalúa el aspecto más crítico del mismo, la comunicación entre el sistema de visión y el controlador del robot. 
+
+Primero podemos observar (\textbf{figura \ref{prueba_comcvrob}}) que la comunicación no presenta ningún problema a la hora de la transmisión de datos entre el sistema de visión y el robot, tardando entre 40 y 45 milisegundos por fotograma de la cámara. Este retardo ya incluye el proceso de segmentación, el cual por sí solo tarda alrededor de 20 milisegundos.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Imagenes/prueba_comcvrob.png}
+    \caption{Transmisión de datos entre los dos sistemas.}
+    \label{prueba_comcvrob}
+\end{figure}
+
+\noindent Además se preserva la capacidad de monitorear el funcionamiento del modelo de segmentación de imágenes (\textbf{figura \ref{prueba_comcvrob_obs}}) para propósitos de ajuste del modelo de segmentación, además de saber si algún elemento dentro de la imagen de la cámara hace ruido indeseado.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Imagenes/prueba_comcvrob_obs.png}
+    \caption{Transmisión de datos funcionando de manera asíncrona con el monitoreo del sistema.}
+    \label{prueba_comcvrob_obs}
+\end{figure}
+
+\noindent Con esta prueba se demuestra que todo lo anteriormente planteado está listo para la implementación final; solo falta el movimiento del robot supervisado por el sistema de visión.
+
+\section{Prueba del sistema completo}
+\noindent Esta prueba consiste en la integración completa de todos los sistemas anteriores trabajando sincrónicamente con el robot para lograr su objetivo: tomar un objeto inmóvil en una posición variable referente al robot a una distancia alcanzable.
+
+Por motivos de cómo funciona el sistema de coordenadas base del robot y el de la cámara, se tuvo que hacer una transformación del eje $X$ de la cámara al eje $Z$ del robot y de la medición de distancia al eje $X$ del robot, quedando una matriz de transformación como la siguiente:
+
+$$
+R_c^r = \begin{bmatrix}
+    0 & 0 & 1 \\
+    0 & 1 & 0 \\
+    1 & 0 & 0
+\end{bmatrix}
+$$
+
+\noindent Gracias a todas las pruebas anteriores esta implementación no tuvo mayor problema. A excepción de necesitar la transformación antes detallada, se pudo observar dos resultados diferentes para dos situaciones. A partir de una cierta distancia del objeto (250 \textit{mm}), el sistema se comportaba perfectamente dentro de lo esperado, teniendo pequeños errores de convergencia ocasionados por el movimiento de la cámara cuando el robot realizaba su trayecto, lo cual encuentra detallado en la \textbf{figura \ref{robot_normal_distance}}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Imagenes/robot_normal_distance.png}
+    \caption{Primera situación planteada, la distancia al objeto es alrededor de 700 $[mm]$.}
+    \label{robot_normal_distance}
+\end{figure}
+
+\noindent Pero, al acercarse el robot al objeto, el sistema de visión por computadora perdía por completo la referencia a dicho objeto y empezaba a comportarse erráticamente debido al constante recálculo del contorno del objeto por parte del modelo de segmentación. Entre más grande fuera el objeto, más pronto sucedería la pérdida de referencia, lo que imposibilitó la toma de objetos por completo (\textbf{figura \ref{robot_close_distance}}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Imagenes/robot_close_distance.png}
+    \caption{Segunda situación planteada, la distancia al objeto es alrededor de 100 $[mm]$.}
+    \label{robot_close_distance}
+\end{figure}
+
+\noindent Estas pruebas están documentadas en videos guardados en un directorio de \textit{OneDrive} de acceso público. El \textit{link} a dicho directorio es el siguiente: \url{https://1drv.ms/f/c/624b9afaf1df28f2/EhRdpusH7JtIvoyjAJMcaxwBj58RSB7G11NqZC51VryPzA?e=aJD3Rv}.
+
+\section{Discusión}
+\noindent Considerando los resultados antes expuestos, los siguientes pasos en este proyecto quedan en dos cuestiones: la mejora del modelo del segmentación de imágenes y de la integración del sistema completo. 
+
+Con la creciente mejora de las redes neuronales convolucionales, así como, de los algoritmos que las alimentan de información, no hay ninguna duda que el modelo utilizado en este proyecto llegará a ser obsoleto o ineficiente en un punto. Sin embargo, uno de los principales beneficios de la implementación realizada es su modularidad, por lo que una mejora de este modelo debería ser fácil de adaptar y desplegar.
+
+Referente al sistema completo, una posible solución consiste en añadar una segunda cámara de medición de distancias para poder mantener una referencia fija al objeto y al robot, esto para las situaciones en las que un objeto está demasiado cerca de la cámara, ya que, a pesar de tener una segunda cámara, esta no se puede utilizar como auxiliar porque no es capaz de mantener una referencia a la posición del robot o del objeto buscado, debido a no tener capacidad de medición de distancias, porque su función original es encontrar algún objeto que la cámara egocéntrica no pueda ver. Este es un método inspirado en lo propuesto por Jangir, Hansen, Ghosal, Jain y Wang \cite{jangir2022look}, quienes usan dos cámaras de medición de distancias para los propósitos de su investigación. Aun así, la solución a este problema es completamente libre y esta sección sirve como una invitación a la comunidad a buscar una alternativa.
+
+Por último, aunque se destaca en el objetivo central que no se busca una mejoría en comparación con los sistemas tradicionales y modernos de control en una celda robótica, sería interesante el poder comparar el rendimiento de estos al ser enfrentados en un entorno controlado.

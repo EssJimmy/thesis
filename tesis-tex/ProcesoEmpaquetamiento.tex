@@ -1,0 +1,121 @@
+%`                                                      ----------------------------------------------------------------------------------------
+% Configuración
+%----------------------------------------------------------------------------------------
+\documentclass[11pt, oneside]{book} %Las tesis se imprimen a una cara, por eso está el "oneside"
+\newenvironment{abstract}{}{}
+\usepackage{abstract}
+\usepackage{changepage}
+\usepackage[paperwidth=17cm, paperheight=22.5cm, bottom=2.5cm, right=2.5cm]{geometry} % Configuración de la página
+\usepackage{minted}
+\usepackage[hybrid]{markdown}
+\usepackage{amssymb, amsmath, amsthm} %Paquetes para símbolos matemáticos
+\usepackage[spanish, mexico]{babel} %Para que el texto esté en español
+\usepackage[utf8]{inputenc} %Para acentos y símbolos
+\usepackage{enumerate, enumitem} %Para enumerar páginas
+\usepackage{graphicx, pgfplots, pgfplotstable, tikz, listings, color, float} %Para gráficos y figuras
+\usepackage{csquotes, multirow, libertine, adjustbox, threeparttable} % Para citas y tablas
+\usepackage[nottoc]{tocbibind}
+\theoremstyle{definition}
+\newtheorem{definition}{Definición}
+% \usepackage[backend=bibtex, style=authoryear, autocite=inline]{biblatex} % Para otro tipo de citación
+%\usepackage[backend=biber,style=ieee,citestyle=authoryear]{biblatex} % Para citación utilizando APA
+%\DeclareLanguageMapping{spanish}{spanish-ieee}
+
+% Para hipervínculos
+ \usepackage{hyperref}
+ \hypersetup{
+     colorlinks=true,
+     linkcolor=black,
+     pdftitle={Establecimiento de campos virtuales para manipuladores},
+     pdfauthor={Jaime Armando Pérez García},
+     linktocpage=true,
+     urlcolor=black
+ }
+
+\renewcommand{\lstlistingname}{Algoritmo}
+
+\addto\captionsspanish{
+    \renewcommand{\contentsname}
+    {Tabla de contenido}
+}
+
+\pgfplotsset{compat=newest}
+
+%\addbibresource{FormatoTesis/Referencias/references.bib} %Inserción del archivo de bibliografía
+% \nocite{*}
+
+\graphicspath{{Imagenes/}} %Carpeta donde están las imágenes
+
+% Para eliminar guiones y justificar texto
+\tolerance=1
+\emergencystretch=\maxdimen
+\hyphenpenalty=10000
+\hbadness=10000
+\linespread{1.25} %Para tener interlineado de 1.5 de Word
+
+\begin{document}
+
+%----------------------------------------------------------------------------------------
+% Portada
+%----------------------------------------------------------------------------------------
+\begin{titlepage}
+\begin{center}
+\textsc{\Large Instituto Tecnológico Autónomo de México}\\[1em]
+
+%Logo ITAM
+\begin{figure}[h]
+\begin{center}
+\includegraphics[scale=0.15]{logo-ITAM.png}
+\end{center}
+\end{figure}
+
+\textsc{\huge \textbf{Diseño de un \textit{software} auxiliar para la propuesta de trayectorias deseadas para una celda robótica}}\\[2em]
+
+\textsc{\large Tesis}\\[1em]
+\textsc{\large que para obtener el título de}\\[1em]
+\textsc{\large Ingeniero en Mecatrónica}\\[1em]
+\textsc{\large Presenta}\\[1em]
+\textsc{\Large Jaime Armando Pérez García}\\[1em]
+\textsc{\large Asesor}\\[1em]
+\textsc{\large Thomas M. Rudolf}\\[1em]
+  
+\end{center}
+\vspace*{\fill}
+\textsc{Ciudad de México \hspace*{\fill} 2026}
+\end{titlepage}
+
+\include{Difusion}
+\include{Agradecimientos}
+\include{Resumen}
+
+\tableofcontents % Tabla de Contenidos
+\mainmatter % Empieza la numeración arábiga de las páginas
+%----------------------------------------------------------------------------------------
+%	Tesis
+%----------------------------------------------------------------------------------------
+\include{Capitulos/Intro}
+\include{Capitulos/Analisis}
+\include{Capitulos/Diseño}
+\include{Capitulos/Implementación}
+\include{Capitulos/Pruebas}
+\include{Capitulos/Conclusiones}
+
+%----------------------------------------------------------------------------------------
+%	Apéndices
+%----------------------------------------------------------------------------------------
+
+\appendix
+\input{Apendices/Apendices}
+
+
+%----------------------------------------------------------------------------------------
+%	Bibliografía
+%----------------------------------------------------------------------------------------
+%\printbibliography[notcategory=cited, title={Referencias}]
+%\printbibliography[title = {Referencias}]
+\nocite{claude}
+\renewcommand\bibname{Referencias}
+\bibliography{Referencias/Documentos/references, Referencias/Documentos/mendeley_references}
+\bibliographystyle{ieeetr}
+
+\end{document}

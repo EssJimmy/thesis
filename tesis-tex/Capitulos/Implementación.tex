@@ -1,0 +1,234 @@
+\chapter{Implementación} \label{implementation_chapter}
+\noindent En este capítulo se realiza el desarrollo del modelo planteado en el capítulo de diseño. Además, se describen algunas consideraciones tomadas a la hora de la realización física del proyecto.
+
+\section{Especificaciones del \textit{software} y \textit{hardware}}
+
+\subsection{\textit{Software}}
+\noindent Uno de los objetivos de este proyecto es la portabilidad del mismo, por lo que la solución debe ser fácilmente desplegable con mínimos cambios para su funcionamiento, Por esto, no se utilizaron herramientas especializadas como un IDE para su desarrollo ni algún \textit{firmware} específico que solo funcione para cierto sistema operativo. Aun así, siguiendo las restricciones especificadas en el capítulo de análisis, se utilizaron los siguientes \textit{firmwares} y \textit{software development kits} en el entorno de desarrollo específico para la computadora Jetson Orin Nano.
+
+El \textit{software} utilizado fue:
+\begin{itemize}
+    \item JetPack 6.2
+    \item Torch (versión para CUDA 12.6)
+    \item RealSense SDK 2.56.5
+    \item xArm Python SDK 1.17.0
+\end{itemize}
+
+\subsubsection{JetPack}
+\noindent El JetPack es el conjunto de utilerías para el funcionamiento correcto de la línea de productos Jetson de NVIDIA, incluye una versión modificada del sistema operativo Ubuntu 22.04, llamado Jetson Linux 36.4 BSP, desarrollado sobre el Linux Kernel 5.15. Con esto como base, añade ciertas opciones que hacen del JetPack un sistema listo para un entorno de producción industrial, como:
+
+\begin{itemize}
+    \item TensorRT
+    \item DLA
+    \item cuDNN
+    \item CUDA
+    \item libargus API
+    \item V4L2 API
+    \item VPI
+    \item Vulkan
+    \item NVIDIA Nsight Systems
+\end{itemize}
+
+Aunque existen versiones más actualizadas del JetPack, se utilizó esta en específico por su compatibilidad con el RealSense SDK para la cámara de medición de distancias. A pesar de que el JetPack es un sistema operativo basado en Linux, todos los \textit{softwares} están disponibles para los demás sistemas operativos.
+
+\subsection{\textit{Hardware}}
+\noindent Como ya fue mencionado en el capítulo de análisis, la elección de \textit{hardware} para el proyecto es la siguiente:
+
+\begin{itemize}
+    \item \textit{Jetson Orin Nano Super Developer Kit}
+    \item UFACTORY 850
+    \item Intel RealSense \textit{Depth Camera} D435i
+    \item WebCam genérica \textit{FullHD}
+\end{itemize}
+
+\subsubsection{\textit{Jetson Orin Nano Super Developer Kit}}
+\noindent La elección de la computadora recae en la \textit{Jetson Orin Nano}, ya que es una plataforma lista para aplicaciones de visión por computadora y robótica en entornos industriales de bajo costo. Sus especificaciones principales están descritas en la \textbf{tabla \ref{jetson_specs}}:
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|}
+        \hline
+        \multicolumn{2}{|c|}{Especificaciones de la computadora} \\ \hline
+        Rendimiento & 67 INT8 TOPS \\ \hline
+        GPU & 1024 núcleos CUDA y 32 núcleos tensor \\ \hline
+        CPU & 6-core ARM Cortex-A78AE v8.2 \\ \hline
+        Memoria & 8GB 128-bit LPDDR5 \\ \hline
+        Almacenamiento & SD o NVMe \\ \hline
+        Poder & 7W-25W \\ \hline
+    \end{tabular}
+    \caption{Especificaciones de la plataforma Jetson Orin Nano \cite{jetson}.}
+    \label{jetson_specs}
+\end{table}
+
+\subsubsection{UFACTORY 850}
+\noindent La elección de este robot se debió a dos factores
+
+\begin{enumerate}
+    \item Es fácil de programar mediante el protocolo TCP/IP y Python o C++.
+    \item Está disponible para utilizarse dentro de los laboratorios del ITAM.
+\end{enumerate}
+
+\noindent Se tienen las siguientes especificaciones del robot gracias a UFACTORY (\textbf{tabla \ref{ufactory_specs}}):
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|}
+         \hline
+         \multicolumn{2}{|c|}{Especificaciones del robot} \\ \hline
+         Carga máxima & 5 kg \\ \hline
+         Alcance máximo & 850 mm \\ \hline
+         Grados de libertad &  6 \\ \hline
+         Repetibilidad & $\pm0.02$ mm \\ \hline
+         Maxima velocidad & 1 m/s \\ \hline
+         Peso & 20 kg \\ \hline
+    \end{tabular}
+    \caption{Especificaciones del UFACTORY 850 \cite{ufactory850}.}
+    \label{ufactory_specs}
+\end{table}
+
+\noindent Además de dichas especificaciones, el productor provee de ciertas figuras que ayudan a entender el movimiento del robot (\textbf{figura \ref{range}}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Imagenes/range.png}
+    \caption{Alcance máximo del robot \cite{ufactory850}}
+    \label{range}
+\end{figure}
+
+\noindent Así como el área de trabajo operacional del robot (\textbf{figura \ref{cochlea}}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Imagenes/cochlea.png}
+    \caption{Alcance máximo del robot \cite{ufactory850}}
+    \label{cochlea}
+\end{figure}
+
+\noindent Entre estos diagramas (\textbf{figura \ref{toolhead}}) también se incluye uno de la cabeza del efector final del robot, lo que fue de ayuda para diseñar la placa para el montado de la cámara RealSense en el robot.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Imagenes/robot_toolhead.png}
+    \caption{Diseño de la cabeza del robot \cite{ufactory850}.}
+    \label{toolhead}
+\end{figure}
+
+\subsubsection{Intel RealSense \textit{Depth Camera} D435i}
+\noindent Se seleccionó esta cámara para el proyecto por la recomendación de UFACTORY, debido a su alta versatilidad y su buen rendimiento, además de ser una solución común en el mundo de la ingeniería para proyectos de visión robótica.
+
+Entre sus características se incluye un IMU (siglas en inglés para \textit{inertial measurement unit}), que permite analizar externamente la rotación del robot. Intel lista las siguientes características principales de la cámara (\textbf{tabla \ref{realsense_specs}}):
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|}
+        \hline
+        \multicolumn{2}{|c|}{Especificaciones de la cámara} \\ \hline
+         Sensor de distancia & Intel D430+ \\ \hline
+         Tecnología & Estereoscopio \\ \hline
+         Rango ideal de medición & 0.3m--3m \\ \hline
+         Desviación de medida & $<2\%$ \\ \hline
+    \end{tabular}
+    \caption{Especificaciones de la cámara Intel RealSense D435i \cite{realsense}.}
+    \label{realsense_specs}
+\end{table}
+
+\section{Descripción completa de la solución}
+\noindent La organización final del proyecto en diferentes subcarpetas fue la siguiente (\textbf{figura \ref{folder}}):
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.35\linewidth]{Imagenes/folder.png}
+    \caption{Organización final del proyecto en carpetas específicas.}
+    \label{folder}
+\end{figure}
+
+\noindent Esto para mantener un orden y eficiencia en el manejo de dependencias, paqueterías y entornos.
+
+\subsection{Sistema de visión por computadora con segmentación de imágenes}
+\noindent La solución empieza por la implementación del sistema de visión por computadora, para esto se utilizó la librería \textit{ultralytics 8.3.71} para manejar el sistema de segmentación de imágenes como fue definido en el diseño. Se utilizaron diferentes variantes del modelo \textit{YOLO11-seg} para el proyecto, se utilizó un conjunto de entrenamiento específico para los propósitos de este trabajo.
+
+El modelo de segmentación de imágenes fue utilizado en conjunto con el sistema de cámaras, produciendo el siguiente código (\textbf{figura \ref{realsense_folder}}):
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Imagenes/realsense_folder.png}
+    \caption{Estado final del sistema de visión por computadora.}
+    \label{realsense_folder}
+\end{figure}
+
+\noindent De esta sección, destacan los archivos \textit{normal\_camera.py} y \textit{depth\_camera.py}, cada uno refiriéndose a la aplicación del modelo de segmentación de imágenes en sus respectivas cámaras. Además, en el segundo archivo se realiza la clasificación de objetos alcanzables y no alcanzables, definiendo alcanzable por cualquier objeto que se encuentre dentro del rango de 850 mm del robot, además de ser manipulable, esto es, tener un diámetro o ancho menor a 85 mm para que el \textit{gripper} pueda sujetarlo. 
+
+\subsubsection{\textit{normal\_camera.py}}
+\noindent Este archivo está hecho para todas las cámaras del sistema que no cumplan la función de medición de distancias. Implementa el modelo de segmentación de imágenes \textit{YOLO11-seg} en sus diferentes variantes para las diferentes cámaras del sistema, por lo que el objetivo principal del código es la detección de imágenes. 
+
+Las funciones principales de este archivo son crear una vista en tercera persona del robot y aplicar una máscara que remarque el contorno de los diferentes objetos, De esta forma, se crea el campo virtual de reconocimiento de objetos, ya que la cámara montada en el robot no puede observar todos los ángulos y por ende hay casos en los que falla en detectar un objeto alcanzable según el rango del robot, un ejemplo es la \textbf{figura \ref{sistema_cams}}.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Imagenes/sistema_cams.png}
+    \caption{Ejemplo de sistema de múltiples cámaras \cite{jangir2022look}.}
+    \label{sistema_cams}
+\end{figure}
+
+\noindent Para propósitos de simpleza, solo se manejaron dos puntos de vista en este proyecto, el de la cámara egocéntrica ---la que está montada en el robot---, y la cámara en tercera persona, pero pueden ser añadidos más puntos de vista para complementar el campo virtual. De aquí se extrae el siguiente fragmento de código (\textbf{figura \ref{normal_code}}), que se encarga de la aplicación del modelo de segmentación de objetos y de la creación de las máscaras de contorno.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=1\linewidth]{Imagenes/normal_code.png}
+    \caption{Fragmento de código del archivo \textit{normal\_camera.py}.}
+    \label{normal_code}
+\end{figure}
+
+\subsubsection{\textit{depth\_camera.py}}
+\noindent Este se encarga de las dos actividades principales antes mencionadas, segmentar objetos y crear máscaras, pero ahora para la cámara D435i, lo que también hace que implemente otra funcionalidad, que es la de clasificación de objetos. Mediante diferentes métodos incluidos en el archivo se calcula la distancia al centroide del objeto. Esto se realiza tomando los valores de los puntos encontrados en la máscara del objeto para promediarlos, encontrando así un centroide aproximado, otra forma fue tomando el máximo y mínimo en el eje $x$ y en el eje $y$ de la imagen, pero se mantuvo la primera por temas de repetibilidad. Para facilitar el computo de esta operación se utilizan métodos vectoriales de la librería \textit{numpy} que calculan de manera más rápida, ya que a veces las máscaras pueden llegar a tener miles de puntos.
+
+Aquí un fragmento de este archivo (\textbf{figura \ref{depth_code}}), mediante diferentes métodos, algunos incluidos en las librerías y otros creados a mano se aplica el modelo de segmentación y se clasifican los objetos en alcanzables o no, en dado caso de encontrar un objeto no alcanzable nos brincamos al siguiente objeto; si no se encuentra ningún objeto alcanzable, entonces no se muestra ninguna medición de distancia. Solo se muestran las mediciones de distancia por un objeto alcanzable a la vez, para evitar problemas de cambio de trayectoria inminente.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Imagenes/depth_code.png}
+    \caption{Fragmento de código del archivo \textit{depth\_camera.py}.}
+    \label{depth_code}
+\end{figure}
+
+\noindent En ambos archivos el código está preparado para hacer el cambio entre modelos de segmentación de imágenes de manera fácil.
+
+Los demás archivos se tratan de diferentes utilerías necesarias para el funcionamiento correcto de un entorno multidirectorio de \textit{Python}. Todos los métodos creados se encuentran documentados en el apéndice del trabajo, incluyendo el conjunto de entrenamiento del modelo de visión por computadora.
+
+\subsection{Sistema de control del robot manipulador}
+\noindent Antes de iniciar con la implementación del robot, hay que asegurarse que los sistemas de seguridad funcionen correctamente. En este caso existen dos: el botón de paro de emergencia del robot y un sistema diseñado para cuando el torque ejercido por el robot sobrepasa el limite el robot se detenga.
+
+El fabricante del robot provee de un SDK para \textit{Python} que utiliza el protocolo TCP/IP para conectarse con el robot, además de un \textit{software} especializado para el control del robot. Estos dos se utilizaron para dos labores diferentes, el primero fue para la implementación técnica del proyecto y el segundo para el monitoreo de variables como los diferentes ángulos.
+
+Se produjo una cantidad mucho menor de código (\textbf{figura \ref{ufactory_folder}}) para esta sección que para la anterior, principalmente debido a que muchos de los métodos necesarios para la implementación del controlador ya se encontraban dentro del SDK provisto por UFACTORY.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=01\linewidth]{Imagenes/ufactory_folder.png}
+    \caption{Estado final del sistema de control del robot.}
+    \label{ufactory_folder}
+\end{figure}
+
+\noindent Dentro de este fólder se encuentra el archivo \textit{xarm-implementation.py}, que es donde se desarrolla la implementación del controlador del robot, ya listo para recibir retroalimentación del sistema de visión por computadora mediante el API de comunicación detallado más adelante. Además del controlador y la comunicación con el sistema de visión, se encuentran implementados métodos necesarios, como \textit{callbacks} para el monitoreo y utilización de la posición e inclinación del robot, siendo posible el compararlos con el de la propia cámara D435i para asegurarse que la trayectoria planteada sea la seguida. Aquí destacan algunos métodos, por ejemplo el mostrado en la \textbf{figura \ref{ufactory_code}}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Imagenes/ufactory_code.png}
+    \caption{Fragmento de código del archivo \textit{xarm-implementation.py}.}
+    \label{ufactory_code}
+\end{figure}
+
+\noindent Este es el método principal del robot, se activa cuando la cámara egocéntrica detecta un objeto alcanzable, de ahí se encarga de copiar y asignar los valores recibidos por la cámara al sistema de control del robot para empezar con el movimiento para intentar alcanzar el objeto detectado.
+
+\subsection{Sistema de comunicación}
+\noindent Por último, se desarrolló el sistema de comunicación entre el sistema de visión y el sistema de control, que funciona bajo una arquitectura servidor-cliente y \textit{request-response}. En él, cada una de las cámaras son un cliente que genera una petición al sistema principal y actúa como servidor, los clientes no reciben respuesta de dicho servidor, lo que crea un canal de comunicación \textit{simplex}. El código del servidor se encuentra dentro de la implementación del brazo robótico dentro de la clase \textit{RobotVision}. Como tal, el código dentro de esta sección no fue escrito, sino generado por las herramientas auxiliares de \textit{grpc}, librería para generar todo este sistema, pero sí se hicieron los archivos \textit{proto} (\textbf{figura \ref{grpc_code}}) para mandar un mensaje específico, ya que no necesitamos información de distancias para saber si existe un objeto alcanzable o no.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\linewidth]{Imagenes/grpc_code.png}
+    \caption{Estado final del sistema de comunicación del proyecto.}
+    \label{grpc_code}
+\end{figure}
+
+\section{Consideraciones en la implementación}
+\noindent Se utilizaron versiones específicas de los diferentes SDK y librerías por problemas de compatibilidad entre las versiones más actualizadas, esto es mencionado en esta sección por su relevancia técnica, pero discutido más adelante.
