@@ -13,7 +13,8 @@
 \contentsline {subsection}{\numberline {2.2.3}Restricciones de las piezas}{10}{subsection.2.2.3}%
 \contentsline {subsection}{\numberline {2.2.4}Restricciones de computabilidad}{10}{subsection.2.2.4}%
 \contentsline {subsection}{\numberline {2.2.5}Restricciones de seguridad}{11}{subsection.2.2.5}%
-\contentsline {section}{\numberline {2.3}Trabajos relacionados}{11}{section.2.3}%
+\contentsline {section}{\numberline {2.3}Trabajos y temas relacionados}{11}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}\textit {Visual servoing}}{11}{subsection.2.3.1}%
 \contentsline {chapter}{\numberline {3}Diseño}{13}{chapter.3}%
 \contentsline {section}{\numberline {3.1}Arquitectura}{13}{section.3.1}%
 \contentsline {subsection}{\numberline {3.1.1}Sistema de visión por computadora}{15}{subsection.3.1.1}%
