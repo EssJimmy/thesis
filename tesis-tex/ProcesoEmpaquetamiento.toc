@@ -15,43 +15,47 @@
 \contentsline {subsection}{\numberline {2.2.5}Restricciones de seguridad}{11}{subsection.2.2.5}%
 \contentsline {section}{\numberline {2.3}Trabajos y temas relacionados}{11}{section.2.3}%
 \contentsline {subsection}{\numberline {2.3.1}\textit {Visual servoing}}{11}{subsection.2.3.1}%
-\contentsline {chapter}{\numberline {3}Diseño}{13}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Arquitectura}{13}{section.3.1}%
-\contentsline {subsection}{\numberline {3.1.1}Sistema de visión por computadora}{15}{subsection.3.1.1}%
-\contentsline {subsubsection}{Modelo de segmentación de imágenes.}{17}{section*.5}%
-\contentsline {subsection}{\numberline {3.1.2}Robot}{18}{subsection.3.1.2}%
-\contentsline {subsection}{\numberline {3.1.3}API asincrónico}{19}{subsection.3.1.3}%
-\contentsline {subsection}{\numberline {3.1.4}Plan de trabajo}{20}{subsection.3.1.4}%
-\contentsline {section}{\numberline {3.2}Soluciones alternativas}{20}{section.3.2}%
-\contentsline {chapter}{\numberline {4}Implementación}{21}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Especificaciones del \textit {software} y \textit {hardware}}{21}{section.4.1}%
-\contentsline {subsection}{\numberline {4.1.1}\textit {Software}}{21}{subsection.4.1.1}%
-\contentsline {subsubsection}{JetPack}{22}{section*.6}%
-\contentsline {subsection}{\numberline {4.1.2}\textit {Hardware}}{23}{subsection.4.1.2}%
-\contentsline {subsubsection}{\textit {Jetson Orin Nano Super Developer Kit}}{23}{section*.7}%
-\contentsline {subsubsection}{UFACTORY 850}{24}{section*.8}%
-\contentsline {subsubsection}{Intel RealSense \textit {Depth Camera} D435i}{26}{section*.9}%
-\contentsline {section}{\numberline {4.2}Descripción completa de la solución}{27}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1}Sistema de visión por computadora con segmentación de imágenes}{27}{subsection.4.2.1}%
-\contentsline {subsubsection}{\textit {normal\_camera.py}}{29}{section*.10}%
-\contentsline {subsubsection}{\textit {depth\_camera.py}}{30}{section*.11}%
-\contentsline {subsection}{\numberline {4.2.2}Sistema de control del robot manipulador}{33}{subsection.4.2.2}%
-\contentsline {subsection}{\numberline {4.2.3}Sistema de comunicación}{34}{subsection.4.2.3}%
-\contentsline {section}{\numberline {4.3}Consideraciones en la implementación}{35}{section.4.3}%
-\contentsline {chapter}{\numberline {5}Pruebas y resultados}{37}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Pruebas unitarias}{37}{section.5.1}%
-\contentsline {subsection}{\numberline {5.1.1}Pruebas del sistema de medición de distancias}{38}{subsection.5.1.1}%
-\contentsline {subsection}{\numberline {5.1.2}Pruebas del sistema de segmentación de objetos}{38}{subsection.5.1.2}%
-\contentsline {subsection}{\numberline {5.1.3}Pruebas del sistema de movimiento del robot}{39}{subsection.5.1.3}%
-\contentsline {subsection}{\numberline {5.1.4}Pruebas del API de interconexión}{40}{subsection.5.1.4}%
-\contentsline {section}{\numberline {5.2}Pruebas de integración}{41}{section.5.2}%
-\contentsline {subsection}{\numberline {5.2.1}Prueba del sistema de visión por computadora}{41}{subsection.5.2.1}%
-\contentsline {subsection}{\numberline {5.2.2}Prueba de comunicación entre sistemas}{43}{subsection.5.2.2}%
-\contentsline {section}{\numberline {5.3}Prueba del sistema completo}{45}{section.5.3}%
-\contentsline {section}{\numberline {5.4}Discusión}{47}{section.5.4}%
-\contentsline {chapter}{\numberline {6}Conclusiones}{49}{chapter.6}%
-\contentsline {chapter}{\numberline {A}Apéndices}{53}{chapter.A}%
-\contentsline {section}{\numberline {A.1}Preparación del entorno de trabajo}{53}{section.A.1}%
-\contentsline {section}{\numberline {A.2}Código implementado}{54}{section.A.2}%
-\contentsline {section}{\numberline {A.3}Pruebas implementadas}{55}{section.A.3}%
-\contentsline {chapter}{Referencias}{56}{appendix*.12}%
+\contentsline {subsubsection}{\textit {Position based visual servoing} -- \textit {PBVS}}{12}{section*.5}%
+\contentsline {subsubsection}{\textit {Image based visual servoing} -- \textit {IBVS}}{12}{section*.6}%
+\contentsline {subsubsection}{Comparativa entre \textit {visual servoing} y lo propuesto en esta tesis}{13}{section*.7}%
+\contentsline {subsection}{\numberline {2.3.2}Otros trabajos relacionados}{13}{subsection.2.3.2}%
+\contentsline {chapter}{\numberline {3}Diseño}{15}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Arquitectura}{15}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Sistema de visión por computadora}{17}{subsection.3.1.1}%
+\contentsline {subsubsection}{Modelo de segmentación de imágenes.}{19}{section*.8}%
+\contentsline {subsection}{\numberline {3.1.2}Robot}{20}{subsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.1.3}API asincrónico}{21}{subsection.3.1.3}%
+\contentsline {subsection}{\numberline {3.1.4}Plan de trabajo}{22}{subsection.3.1.4}%
+\contentsline {section}{\numberline {3.2}Soluciones alternativas}{22}{section.3.2}%
+\contentsline {chapter}{\numberline {4}Implementación}{23}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Especificaciones del \textit {software} y \textit {hardware}}{23}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}\textit {Software}}{23}{subsection.4.1.1}%
+\contentsline {subsubsection}{JetPack}{24}{section*.9}%
+\contentsline {subsection}{\numberline {4.1.2}\textit {Hardware}}{25}{subsection.4.1.2}%
+\contentsline {subsubsection}{\textit {Jetson Orin Nano Super Developer Kit}}{25}{section*.10}%
+\contentsline {subsubsection}{UFACTORY 850}{26}{section*.11}%
+\contentsline {subsubsection}{Intel RealSense \textit {Depth Camera} D435i}{28}{section*.12}%
+\contentsline {section}{\numberline {4.2}Descripción completa de la solución}{29}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Sistema de visión por computadora con segmentación de imágenes}{29}{subsection.4.2.1}%
+\contentsline {subsubsection}{\textit {normal\_camera.py}}{31}{section*.13}%
+\contentsline {subsubsection}{\textit {depth\_camera.py}}{32}{section*.14}%
+\contentsline {subsection}{\numberline {4.2.2}Sistema de control del robot manipulador}{35}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Sistema de comunicación}{36}{subsection.4.2.3}%
+\contentsline {section}{\numberline {4.3}Consideraciones en la implementación}{37}{section.4.3}%
+\contentsline {chapter}{\numberline {5}Pruebas y resultados}{39}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Pruebas unitarias}{39}{section.5.1}%
+\contentsline {subsection}{\numberline {5.1.1}Pruebas del sistema de medición de distancias}{40}{subsection.5.1.1}%
+\contentsline {subsection}{\numberline {5.1.2}Pruebas del sistema de segmentación de objetos}{40}{subsection.5.1.2}%
+\contentsline {subsection}{\numberline {5.1.3}Pruebas del sistema de movimiento del robot}{41}{subsection.5.1.3}%
+\contentsline {subsection}{\numberline {5.1.4}Pruebas del API de interconexión}{42}{subsection.5.1.4}%
+\contentsline {section}{\numberline {5.2}Pruebas de integración}{43}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Prueba del sistema de visión por computadora}{43}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Prueba de comunicación entre sistemas}{45}{subsection.5.2.2}%
+\contentsline {section}{\numberline {5.3}Prueba del sistema completo}{47}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Discusión}{49}{section.5.4}%
+\contentsline {chapter}{\numberline {6}Conclusiones}{51}{chapter.6}%
+\contentsline {chapter}{\numberline {A}Apéndices}{55}{appendix.Alph1}%
+\contentsline {section}{\numberline {A.1}Preparación del entorno de trabajo}{55}{section.Alph1.1}%
+\contentsline {section}{\numberline {A.2}Código implementado}{56}{section.Alph1.2}%
+\contentsline {section}{\numberline {A.3}Pruebas implementadas}{57}{section.Alph1.3}%
+\contentsline {chapter}{Referencias}{58}{appendix*.15}%

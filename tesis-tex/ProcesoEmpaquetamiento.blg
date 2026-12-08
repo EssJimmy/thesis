@@ -13,44 +13,44 @@ A level-1 auxiliary file: Capitulos/Conclusiones.aux
 The style file: ieeetr.bst
 Database file #1: Referencias/Documentos/references.bib
 Database file #2: Referencias/Documentos/mendeley_references.bib
-You've used 19 entries,
+You've used 20 entries,
             1876 wiz_defined-function locations,
-            596 strings with 7244 characters,
-and the built_in function-call counts, 3051 in all, are:
-= -- 260
-> -- 173
+            603 strings with 7566 characters,
+and the built_in function-call counts, 3391 in all, are:
+= -- 292
+> -- 193
 < -- 0
-+ -- 67
-- -- 48
-* -- 196
-:= -- 504
-add.period$ -- 24
-call.type$ -- 19
-change.case$ -- 22
++ -- 74
+- -- 54
+* -- 218
+:= -- 551
+add.period$ -- 25
+call.type$ -- 20
+change.case$ -- 23
 chr.to.int$ -- 0
-cite$ -- 19
-duplicate$ -- 124
-empty$ -- 332
-format.name$ -- 48
-if$ -- 722
+cite$ -- 20
+duplicate$ -- 145
+empty$ -- 356
+format.name$ -- 54
+if$ -- 807
 int.to.chr$ -- 0
-int.to.str$ -- 19
-missing$ -- 7
-newline$ -- 69
-num.names$ -- 19
-pop$ -- 92
+int.to.str$ -- 20
+missing$ -- 8
+newline$ -- 72
+num.names$ -- 20
+pop$ -- 95
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 0
-skip$ -- 49
+skip$ -- 68
 stack$ -- 0
-substring$ -- 12
-swap$ -- 11
+substring$ -- 24
+swap$ -- 24
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 0
 warning$ -- 0
-while$ -- 21
-width$ -- 21
-write$ -- 172
+while$ -- 23
+width$ -- 22
+write$ -- 182

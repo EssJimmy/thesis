@@ -6,11 +6,11 @@
 \noindent El sistema tiene una serie de requerimientos funcionales y no funcionales que son necesarios para implementar de manera completa y correcta el proyecto. Los requerimientos funcionales son necesarios para cumplir con el objetivo del proyecto, como la capacidad de segmentar objetos mediante visión por computadora. Los requerimientos no funcionales contemplan las restricciones del espacio donde se realizan las pruebas.
 
 \begin{itemize}
-    \item \textbf{Detección de distancias:} el \textit{hardware} utilizado en el sistema de visión por computadora debe ser capaz de proveer mediciones de distancia precisas y rápidas.
-    \item \textbf{Segmentación de objetos\footnote{En el contexto de la visión por computadora la segmentación de objetos o segmentación de instancias se refiere a la capacidad de identificar objetos individuales en una imagen, separándolos del resto de elementos de la imagen y creando máscaras o contornos que clasifican la imagen con etiquetas e intervalos de confianza \cite{ultralytics}.}:} El \textit{software} de visión por computadora debe poder identificar claramente los contornos de piezas de formas y procesarlos para poder hacer uso a la hora de planear las trayectorias.
-    \item \textbf{Planeación de trayectorias:} El sistema de visión por computadora utilizará tanto \textit{hardware} como \textit{software} para encontrar una ruta óptima a una pieza alcanzable, donde por pieza alcanzable nos referimos a aquel objeto que se encuentre dentro del rango de operación del robot.
-    \item \textbf{Comunicación visión-robot:} El sistema de visión por computadora podrá interactuar asincrónicamente con el robot, al mismo tiempo recibiendo información sobre su movimiento y el estado de la trayectoria actual.
-    \item \textbf{Precisión, eficiencia y repetibilidad:} El sistema visión-robot debe ser al menos tan preciso como un sistema tradicional de una celda robótica, elevando la eficiencia al presentar una flexibilidad mayor; al mismo tiempo, debe garantizar su funcionalidad inclusive en casos extremos de uso.
+  \item \textbf{Detección de distancias:} el \textit{hardware} utilizado en el sistema de visión por computadora debe ser capaz de proveer mediciones de distancia precisas y rápidas.
+  \item \textbf{Segmentación de objetos\footnote{En el contexto de la visión por computadora la segmentación de objetos o segmentación de instancias se refiere a la capacidad de identificar objetos individuales en una imagen, separándolos del resto de elementos de la imagen y creando máscaras o contornos que clasifican la imagen con etiquetas e intervalos de confianza \cite{ultralytics}.}:} El \textit{software} de visión por computadora debe poder identificar claramente los contornos de piezas de formas y procesarlos para poder hacer uso a la hora de planear las trayectorias.
+  \item \textbf{Planeación de trayectorias:} El sistema de visión por computadora utilizará tanto \textit{hardware} como \textit{software} para encontrar una ruta óptima a una pieza alcanzable, donde por pieza alcanzable nos referimos a aquel objeto que se encuentre dentro del rango de operación del robot.
+  \item \textbf{Comunicación visión-robot:} El sistema de visión por computadora podrá interactuar asincrónicamente con el robot, al mismo tiempo recibiendo información sobre su movimiento y el estado de la trayectoria actual.
+  \item \textbf{Precisión, eficiencia y repetibilidad:} El sistema visión-robot debe ser al menos tan preciso como un sistema tradicional de una celda robótica, elevando la eficiencia al presentar una flexibilidad mayor; al mismo tiempo, debe garantizar su funcionalidad inclusive en casos extremos de uso.
 \end{itemize}
 
 \section{Restricciones}
@@ -20,10 +20,10 @@
 \noindent El alcance de esta tesis se limita a robots manipuladores con controladores de \textit{software} abierto y/o modificable, o aquellos que permitan que se implemente un controlador desde cero; además, que sean comunicables con una computadora mediante algún medio físico, ya sea inalámbrico (\textit{WiFi} o \textit{Bluetooth}) o alámbrico (USB o RJ45). Ya que el propósito de este trabajo no es el diseño de un controlador ni algún aspecto de teoría de control, se escogió el robot \textit{UFACTORY} 850 (figura \ref{robot}), un robot versátil y capaz con funciones para tanto para entornos industriales avanzados como para requerimientos más básicos.
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.3\linewidth]{Imagenes/robot.png}
-    \caption{Robot \textit{UFACTORY} 850 \cite{ufactory850}.}
-    \label{robot}
+  \centering
+  \includegraphics[width=0.3\linewidth]{Imagenes/robot.png}
+  \caption{Robot \textit{UFACTORY} 850 \cite{ufactory850}.}
+  \label{robot}
 \end{figure}
 
 \noindent Es necesario un lugar libre de obstáculos donde el robot pueda ser capaz de moverse libremente, dicho entorno deberá facilitar la configuración y reproducción de experimentos.
@@ -32,18 +32,18 @@
 \noindent Al menos una de las cámaras utilizadas en el sistema de visión por computadora deberá tener las siguientes características:
 
 \begin{itemize}
-    \item ser capaz de medir distancias,
-    \item proveer de una manera para procesar dichas mediciones en un lenguaje de programación, y 
-    \item que este lenguaje sea compatible con el robot elegido.
+  \item ser capaz de medir distancias,
+  \item proveer de una manera para procesar dichas mediciones en un lenguaje de programación, y
+  \item que este lenguaje sea compatible con el robot elegido.
 \end{itemize}
 
 \noindent Estas tres restricciones hacen que se haya escogido la cámara Intel RealSense D435i (figura \ref{cam}).
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.5\linewidth]{Imagenes/cam.png}
-    \caption{Cámara \textit{Intel RealSense} D435i \cite{realsense}.}
-    \label{cam}
+  \centering
+  \includegraphics[width=0.5\linewidth]{Imagenes/cam.png}
+  \caption{Cámara \textit{Intel RealSense} D435i \cite{realsense}.}
+  \label{cam}
 \end{figure}
 
 \noindent Las especificaciones para cualquier otra cámara, no importando el número de está, son \textit{WebCams} USB genéricas con una resolución de 720p a 30 Hz, cuya imagen pueda ser procesada dentro del mismo lenguaje de programación que se utiliza para el proyecto.
@@ -62,10 +62,10 @@ Se llegó a la conclusión que el modelo YOLO11-seg es el mejor para los propós
 Para esto, se tomó en cuenta las restricciones anteriores del robot y las cámaras, así como las opciones actuales en el mercado y se eligió la computadora Jetson Orin Nano Super de NVIDIA (\textbf{figura \ref{jetson}}), computadora hecha para investigación de inteligencia artificial, robótica, simulación, entre otros.
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.5\linewidth]{Imagenes/jetson.png}
-    \caption{Jetson Orin Nano Super Developer Kit \cite{jetson}.}
-    \label{jetson}
+  \centering
+  \includegraphics[width=0.5\linewidth]{Imagenes/jetson.png}
+  \caption{Jetson Orin Nano Super Developer Kit \cite{jetson}.}
+  \label{jetson}
 \end{figure}
 
 \subsection{Restricciones de seguridad}
@@ -74,7 +74,28 @@ En todo momento se deben mantener los requisitos especificados en la Norma Mexic
 \section{Trabajos y temas relacionados}
 
 \subsection{\textit{Visual servoing}}
+\noindent Una corriente de control muy similar a lo que se propone en este documento es \textit{visual servoing}. Esta técnica de control se centra en utilizar las características visuales de un objetivo, capturado mediante una cámara externa o montada en el robot o drón controlado, para dirigir las acciones hacia el estado deseado. Existen dos técnicas principales dentro del \textit{visual servoing}: basado en la posición (\textit{PBVS} por sus siglas en inglés) y basado en la imagen (\textit{IBVS} por sus siglas en inglés) \cite{ALRADI2024100590}.
 
+\subsubsection{\textit{Position based visual servoing} -- \textit{PBVS}}
+\noindent Esta técnica depende de la transmisión de video para predecir la diferencia de posiciones entre el estado actual del robot y el estado del objetivo, siendo necesario el tener información extremadamente precisa del objeto en cuestión y del entorno en el que se encuentra el robot, lo que disminuye la precisión para objetivos tridimensionales con características complicadas y dificulta la implementación en entornos cambiantes.
+
+En un entorno industrial, la variedad de geometrías hace que el tiempo de procesamiento para las predicciones calculadas por el controlador se vuelva una limitación grande. \textit{PBVS} no está pensado para entornos con objetivos constanmente cambiantes, sino para geometrías sencillas como pistas de aterrizaje, uno de sus principales usos es para que aeronaves no tripuladas pueden aterrizar en entornos conocidos \cite{ALRADI2024100590}.
+
+Existen esfuerzos por mejorar la precisión de las técnicas basadas en \textit{PBVS}, como el de ..., pero no resuelven la premisa principal por la que no se recomienda esta técnica para los propósitos de esta tesis, y es la necesidad de información altamente precisa del entorno y de la objetivo.
+
+\subsubsection{\textit{Image based visual servoing} -- \textit{IBVS}}
+\noindent Al contrario de \textit{PBVS}, \textit{IBVS} extrae de manera propia las características del objeto deseado, lo que incrementa la precisión de la técnica y no la hace depender de grandes cantidades de información externa, al mismo tiempo, no estima la posición del objetivo como lo hace \textit{PBVS}, se basa solamente en las características extraídas de la imagen que cuenta como referencia.
+
+Esto significa que, \textit{IBVS} es capaz de adaptarse a entornos desconocidos al enfocarse exclusivamente en el error entre la imagen referencia y lo capturado por la cámara del robot \cite{ALRADI2024100590}. Pero, también significa que depende de la comparativa entre imágenes para calcular sus trayectorias, si no tiene una referencia a la cual comparar su estado actual, le será imposible el llegar al objetivo.
+
+\subsubsection{Comparativa entre \textit{visual servoing} y lo propuesto en esta tesis}
+\noindent Este trabajo busca un enfoque hacia celdas robóticas industriales, donde muchas veces es imposible modificar el controlador presente en el robot, y solo es posible mandar los puntos a los que se desea que el robot se mueva. Otra desventaja de \textit{visual servoing} tiene que ver con el tiempo de implementación, esta tesis se enfoca en algo más sencilo y versátil para ser implementado en un ambiente altamente variable como es el de una celda robótica, minimizando lo más posible el tiempo muerto de la celda mientras se ajustan los sistemas necesarios para que funcione el proyecto.
+
+Mientras que es cierto que tanto \textit{PBVS} como \textit{IBVS} por si solos no son aptos para los propósitos de esta tesis, se toman ciertos puntos de ambas técnicas, como la extracción de características de la imagen y la estimación de la posición del objeto, añadidos a una red neuronal convolucional para disminuir aun más la intervención humana en el sistema y complementar la comparación de imágenes de \textit{IBVS}.
+
+Por último, se reconoce la ventaja enorme que posee \textit{visual servoing} sobre lo propuesto en esta tesis es la certeza y validación del módelo matemático resultado del proceso de control.
+
+\subsection{Otros trabajos relacionados}
 \noindent Un trabajo similar a lo propuesto en este documento es el desarrollado por Jangir, Hansen, Ghosal, Jain y Wang \cite{jangir2022look}, alumnos de la universidad UC San Diego. Las diferencias recaen en el propósito y uso final del trabajo. Mientras que este trabajo busca el movimiento preciso y eficiente para su utilización en entornos industriales y celdas robóticas mediante teoría de control y redes convolucionales, el de Jangir, Hansen, Ghosal, Jain y Wang busca generar un modelo de entrenamiento por refuerzo más sólido para sistemas robóticos tradicionales, por lo que deja de lado la segmentación de objetos y medición de distancias, así como ignora si un objeto es alcanzable o no, lo que limita los casos de uso.
 
 Además, se realizó una revisión sistemática de la literatura a través de la base de datos de Scopus en Marzo de 2025. Luego de revisar a través de los conceptos: \textit{computer vision}, \textit{robotic vision} y \textit{robot-vision system} no se localizaron resultados suficientemente específicos a lo propuesto. Sin embargo, dos trabajos se seleccionaron por su similitud a las funciones de visión por computadora buscadas. Primero, el de Vrochidou, Oustadakis, Kefalas y Papakostas, quienes revisan el uso de visión por computadora para tractores dirigidos automáticamente, así como la arquitectura de los sistemas, la seguridad de las implementaciones, los errores comunes, los sistemas de control de navegación, y, los algoritmos de visión por computadora del estado del arte.  \cite{Vrochidou2022ComputerTractors}. Segundo, el de Zhou, Wang, Ni, Zhang y Tang, donde se analiza el uso de vehículos aéreos no pilotados (UAV) para el análisis estructural y de vibración de edificaciones según el campo de la dinámica estructural, los diferentes aspectos a ser incluidos para el diseño de un UAV, y el desarrollo de algoritmos en la visión por computadora \cite{Zhou2023UnmannedSurvey}.

@@ -46,6 +46,9 @@ NVIDIA, ``Jetson orin nano super developer kit.''
 G.~F. de~México, ``Declaratoria de vigencia de la norma mexicana nmx-j-813-2-ance-2021.,'' Diciembre 2021.
 \newblock https://www.dof.gob.mx/nota\_detalle.php?codigo=5639327\&-fecha=24/12/2021\#gsc.tab=0.
 
+\bibitem{ALRADI2024100590}
+M.~{Al Radi}, M.~N. AlMallahi, A.~S. Al-Sumaiti, C.~Semeraro, M.~A. Abdelkareem, and A.~G. Olabi, ``Progress in artificial intelligence-based visual servoing of autonomous unmanned aerial vehicles (uavs),'' {\em International Journal of Thermofluids}, vol.~21, p.~100590, 2024.
+
 \bibitem{jangir2022look}
 R.~Jangir, N.~Hansen, S.~Ghosal, M.~Jain, and X.~Wang, ``Look closer: Bridging egocentric and third-person views with transformers for robotic manipulation,'' {\em IEEE Robotics and Automation Letters}, pp.~1--1, 2022.
 
