@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.22)  8 DEC 2026 12:42
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.22)  10 DEC 2026 20:32
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1139,7 +1139,7 @@ Cap\'{\i }tulo 3.
 
 
 ]
-<Imagenes/virtual_field.png, id=419, 1027.84pt x 1027.84pt>
+<Imagenes/virtual_field.png, id=421, 1027.84pt x 1027.84pt>
 File: Imagenes/virtual_field.png Graphic file (type png)
 <use Imagenes/virtual_field.png>
 Package pdftex.def Info: Imagenes/virtual_field.png  used on input line 15.
@@ -1150,17 +1150,17 @@ LaTeX Info: Redefining \% on input line 19.
 LaTeX Info: Redefining \. on input line 24.
 LaTeX Info: Redefining \% on input line 24.
  [17 <./Imagenes/virtual_field.png>]
-<Imagenes/vision.png, id=432, 731.8542pt x 157.5486pt>
+<Imagenes/vision.png, id=434, 731.8542pt x 157.5486pt>
 File: Imagenes/vision.png Graphic file (type png)
 <use Imagenes/vision.png>
 Package pdftex.def Info: Imagenes/vision.png  used on input line 27.
 (pdftex.def)             Requested size: 340.00969pt x 73.19443pt.
-<Imagenes/solid_mount.png, id=434, 1927.2pt x 1035.87pt>
+<Imagenes/solid_mount.png, id=436, 1927.2pt x 1035.87pt>
 File: Imagenes/solid_mount.png Graphic file (type png)
 <use Imagenes/solid_mount.png>
 Package pdftex.def Info: Imagenes/solid_mount.png  used on input line 36.
 (pdftex.def)             Requested size: 272.00879pt x 146.19046pt.
-<Imagenes/td_mount.jpg, id=436, 4721.64pt x 2655.9225pt>
+<Imagenes/td_mount.jpg, id=438, 4721.64pt x 2655.9225pt>
 File: Imagenes/td_mount.jpg Graphic file (type jpg)
 <use Imagenes/td_mount.jpg>
 Package pdftex.def Info: Imagenes/td_mount.jpg  used on input line 45.
@@ -1171,7 +1171,7 @@ LaTeX Info: Redefining \% on input line 48.
 LaTeX Info: Redefining \. on input line 59.
 LaTeX Info: Redefining \% on input line 59.
  [19 <./Imagenes/td_mount.jpg>]
-<Imagenes/robotsist.png, id=453, 1001.4213pt x 208.6194pt>
+<Imagenes/robotsist.png, id=455, 1001.4213pt x 208.6194pt>
 File: Imagenes/robotsist.png Graphic file (type png)
 <use Imagenes/robotsist.png>
 Package pdftex.def Info: Imagenes/robotsist.png  used on input line 62.
@@ -1179,7 +1179,7 @@ Package pdftex.def Info: Imagenes/robotsist.png  used on input line 62.
 LaTeX Info: Redefining \. on input line 75.
 LaTeX Info: Redefining \% on input line 75.
  [20 <./Imagenes/robotsist.png>]
-<Imagenes/grpc.png, id=466, 406.51875pt x 271.46419pt>
+<Imagenes/grpc.png, id=468, 406.51875pt x 271.46419pt>
 File: Imagenes/grpc.png Graphic file (type png)
 <use Imagenes/grpc.png>
 Package pdftex.def Info: Imagenes/grpc.png  used on input line 78.
@@ -1208,7 +1208,7 @@ LaTeX Info: Redefining \% on input line 34.
 LaTeX Info: Redefining \. on input line 67.
 LaTeX Info: Redefining \% on input line 67.
  [25]
-<Imagenes/range.png, id=500, 402.50375pt x 296.10625pt>
+<Imagenes/range.png, id=502, 402.50375pt x 296.10625pt>
 File: Imagenes/range.png Graphic file (type png)
 <use Imagenes/range.png>
 Package pdftex.def Info: Imagenes/range.png  used on input line 93.
@@ -1216,7 +1216,7 @@ Package pdftex.def Info: Imagenes/range.png  used on input line 93.
 LaTeX Info: Redefining \. on input line 97.
 LaTeX Info: Redefining \% on input line 97.
  [26]
-<Imagenes/cochlea.png, id=515, 420.57124pt x 318.18875pt>
+<Imagenes/cochlea.png, id=517, 420.57124pt x 318.18875pt>
 File: Imagenes/cochlea.png Graphic file (type png)
 <use Imagenes/cochlea.png>
 Package pdftex.def Info: Imagenes/cochlea.png  used on input line 102.
@@ -1224,7 +1224,7 @@ Package pdftex.def Info: Imagenes/cochlea.png  used on input line 102.
 LaTeX Info: Redefining \. on input line 108.
 LaTeX Info: Redefining \% on input line 108.
  [27 <./Imagenes/range.png> <./Imagenes/cochlea.png>]
-<Imagenes/robot_toolhead.png, id=524, 740.7675pt x 540.0175pt>
+<Imagenes/robot_toolhead.png, id=526, 740.7675pt x 540.0175pt>
 File: Imagenes/robot_toolhead.png Graphic file (type png)
 <use Imagenes/robot_toolhead.png>
 Package pdftex.def Info: Imagenes/robot_toolhead.png  used on input line 111.
@@ -1232,7 +1232,7 @@ Package pdftex.def Info: Imagenes/robot_toolhead.png  used on input line 111.
 LaTeX Info: Redefining \. on input line 134.
 LaTeX Info: Redefining \% on input line 134.
  [28 <./Imagenes/robot_toolhead.png>]
-<Imagenes/folder.png, id=535, 163.61125pt x 154.5775pt>
+<Imagenes/folder.png, id=537, 163.61125pt x 154.5775pt>
 File: Imagenes/folder.png Graphic file (type png)
 <use Imagenes/folder.png>
 Package pdftex.def Info: Imagenes/folder.png  used on input line 140.
@@ -1240,7 +1240,7 @@ Package pdftex.def Info: Imagenes/folder.png  used on input line 140.
 LaTeX Info: Redefining \. on input line 149.
 LaTeX Info: Redefining \% on input line 149.
  [29 <./Imagenes/folder.png>]
-<Imagenes/realsense_folder.png, id=542, 232.87pt x 172.645pt>
+<Imagenes/realsense_folder.png, id=544, 232.87pt x 172.645pt>
 File: Imagenes/realsense_folder.png Graphic file (type png)
 <use Imagenes/realsense_folder.png>
 Package pdftex.def Info: Imagenes/realsense_folder.png  used on input line 154.
@@ -1248,7 +1248,7 @@ Package pdftex.def Info: Imagenes/realsense_folder.png  used on input line 154.
 LaTeX Info: Redefining \. on input line 163.
 LaTeX Info: Redefining \% on input line 163.
  [30 <./Imagenes/realsense_folder.png>]
-<Imagenes/sistema_cams.png, id=550, 275.3487pt x 208.8603pt>
+<Imagenes/sistema_cams.png, id=552, 275.3487pt x 208.8603pt>
 File: Imagenes/sistema_cams.png Graphic file (type png)
 <use Imagenes/sistema_cams.png>
 Package pdftex.def Info: Imagenes/sistema_cams.png  used on input line 168.
@@ -1256,7 +1256,7 @@ Package pdftex.def Info: Imagenes/sistema_cams.png  used on input line 168.
 LaTeX Info: Redefining \. on input line 174.
 LaTeX Info: Redefining \% on input line 174.
  [31 <./Imagenes/sistema_cams.png>]
-<Imagenes/normal_code.png, id=560, 734.745pt x 501.875pt>
+<Imagenes/normal_code.png, id=562, 734.745pt x 501.875pt>
 File: Imagenes/normal_code.png Graphic file (type png)
 <use Imagenes/normal_code.png>
 Package pdftex.def Info: Imagenes/normal_code.png  used on input line 177.
@@ -1264,7 +1264,7 @@ Package pdftex.def Info: Imagenes/normal_code.png  used on input line 177.
 LaTeX Info: Redefining \. on input line 184.
 LaTeX Info: Redefining \% on input line 184.
  [32 <./Imagenes/normal_code.png>]
-<Imagenes/depth_code.png, id=568, 857.2025pt x 787.94376pt>
+<Imagenes/depth_code.png, id=570, 857.2025pt x 787.94376pt>
 File: Imagenes/depth_code.png Graphic file (type png)
 <use Imagenes/depth_code.png>
 Package pdftex.def Info: Imagenes/depth_code.png  used on input line 189.
@@ -1275,7 +1275,7 @@ LaTeX Info: Redefining \% on input line 193.
 LaTeX Info: Redefining \. on input line 200.
 LaTeX Info: Redefining \% on input line 200.
  [34 <./Imagenes/depth_code.png>]
-<Imagenes/ufactory_folder.png, id=579, 238.8925pt x 110.4125pt>
+<Imagenes/ufactory_folder.png, id=581, 238.8925pt x 110.4125pt>
 File: Imagenes/ufactory_folder.png Graphic file (type png)
 <use Imagenes/ufactory_folder.png>
 Package pdftex.def Info: Imagenes/ufactory_folder.png  used on input line 207.
@@ -1283,7 +1283,7 @@ Package pdftex.def Info: Imagenes/ufactory_folder.png  used on input line 207.
 LaTeX Info: Redefining \. on input line 213.
 LaTeX Info: Redefining \% on input line 213.
  [35 <./Imagenes/ufactory_folder.png>]
-<Imagenes/ufactory_code.png, id=587, 893.3375pt x 269.005pt>
+<Imagenes/ufactory_code.png, id=589, 893.3375pt x 269.005pt>
 File: Imagenes/ufactory_code.png Graphic file (type png)
 <use Imagenes/ufactory_code.png>
 Package pdftex.def Info: Imagenes/ufactory_code.png  used on input line 216.
@@ -1291,7 +1291,7 @@ Package pdftex.def Info: Imagenes/ufactory_code.png  used on input line 216.
 LaTeX Info: Redefining \. on input line 225.
 LaTeX Info: Redefining \% on input line 225.
  [36 <./Imagenes/ufactory_code.png>]
-<Imagenes/grpc_code.png, id=595, 235.88126pt x 331.2375pt>
+<Imagenes/grpc_code.png, id=597, 235.88126pt x 331.2375pt>
 File: Imagenes/grpc_code.png Graphic file (type png)
 <use Imagenes/grpc_code.png>
 Package pdftex.def Info: Imagenes/grpc_code.png  used on input line 228.
@@ -1313,12 +1313,12 @@ Cap\'{\i }tulo 5.
 
 
 ]
-<Imagenes/depth_test.png, id=610, 1445.4pt x 813.0375pt>
+<Imagenes/depth_test.png, id=612, 1445.4pt x 813.0375pt>
 File: Imagenes/depth_test.png Graphic file (type png)
 <use Imagenes/depth_test.png>
 Package pdftex.def Info: Imagenes/depth_test.png  used on input line 22.
 (pdftex.def)             Requested size: 272.00879pt x 153.00243pt.
-<Imagenes/seg_test.png, id=612, 1940.24875pt x 1045.9075pt>
+<Imagenes/seg_test.png, id=614, 1940.24875pt x 1045.9075pt>
 File: Imagenes/seg_test.png Graphic file (type png)
 <use Imagenes/seg_test.png>
 Package pdftex.def Info: Imagenes/seg_test.png  used on input line 33.
@@ -1326,7 +1326,7 @@ Package pdftex.def Info: Imagenes/seg_test.png  used on input line 33.
 LaTeX Info: Redefining \. on input line 37.
 LaTeX Info: Redefining \% on input line 37.
  [40 <./Imagenes/depth_test.png>]
-<Imagenes/pos_init.png, id=622, 589.4522pt x 681.29532pt>
+<Imagenes/pos_init.png, id=624, 589.4522pt x 681.29532pt>
 File: Imagenes/pos_init.png Graphic file (type png)
 <use Imagenes/pos_init.png>
 Package pdftex.def Info: Imagenes/pos_init.png  used on input line 46.
@@ -1334,7 +1334,7 @@ Package pdftex.def Info: Imagenes/pos_init.png  used on input line 46.
 LaTeX Info: Redefining \. on input line 50.
 LaTeX Info: Redefining \% on input line 50.
  [41 <./Imagenes/seg_test.png>]
-<Imagenes/grpc_api_test.png, id=629, 1313.90875pt x 346.29375pt>
+<Imagenes/grpc_api_test.png, id=631, 1313.90875pt x 346.29375pt>
 File: Imagenes/grpc_api_test.png Graphic file (type png)
 <use Imagenes/grpc_api_test.png>
 Package pdftex.def Info: Imagenes/grpc_api_test.png  used on input line 56.
@@ -1342,7 +1342,7 @@ Package pdftex.def Info: Imagenes/grpc_api_test.png  used on input line 56.
 LaTeX Info: Redefining \. on input line 60.
 LaTeX Info: Redefining \% on input line 60.
  [42 <./Imagenes/pos_init.png>]
-<Imagenes/prueba_fullcv.jpg, id=639, 2114.90125pt x 1190.4475pt>
+<Imagenes/prueba_fullcv.jpg, id=641, 2114.90125pt x 1190.4475pt>
 File: Imagenes/prueba_fullcv.jpg Graphic file (type jpg)
 <use Imagenes/prueba_fullcv.jpg>
 Package pdftex.def Info: Imagenes/prueba_fullcv.jpg  used on input line 71.
@@ -1350,7 +1350,7 @@ Package pdftex.def Info: Imagenes/prueba_fullcv.jpg  used on input line 71.
 LaTeX Info: Redefining \. on input line 75.
 LaTeX Info: Redefining \% on input line 75.
  [43 <./Imagenes/grpc_api_test.png>]
-<Imagenes/prueba_fullcvnd.jpg, id=647, 1908.12875pt x 1074.0125pt>
+<Imagenes/prueba_fullcvnd.jpg, id=649, 1908.12875pt x 1074.0125pt>
 File: Imagenes/prueba_fullcvnd.jpg Graphic file (type jpg)
 <use Imagenes/prueba_fullcvnd.jpg>
 Package pdftex.def Info: Imagenes/prueba_fullcvnd.jpg  used on input line 82.
@@ -1358,7 +1358,7 @@ Package pdftex.def Info: Imagenes/prueba_fullcvnd.jpg  used on input line 82.
 LaTeX Info: Redefining \. on input line 86.
 LaTeX Info: Redefining \% on input line 86.
  [44 <./Imagenes/prueba_fullcv.jpg>]
-<Imagenes/prueba_comcvrob.png, id=653, 678.535pt x 224.84pt>
+<Imagenes/prueba_comcvrob.png, id=655, 678.535pt x 224.84pt>
 File: Imagenes/prueba_comcvrob.png Graphic file (type png)
 <use Imagenes/prueba_comcvrob.png>
 Package pdftex.def Info: Imagenes/prueba_comcvrob.png  used on input line 94.
@@ -1366,7 +1366,7 @@ Package pdftex.def Info: Imagenes/prueba_comcvrob.png  used on input line 94.
 LaTeX Info: Redefining \. on input line 98.
 LaTeX Info: Redefining \% on input line 98.
  [45 <./Imagenes/prueba_fullcvnd.jpg>]
-<Imagenes/prueba_comcvrob_obs.png, id=660, 1927.2pt x 1084.05pt>
+<Imagenes/prueba_comcvrob_obs.png, id=662, 1927.2pt x 1084.05pt>
 File: Imagenes/prueba_comcvrob_obs.png Graphic file (type png)
 <use Imagenes/prueba_comcvrob_obs.png>
 Package pdftex.def Info: Imagenes/prueba_comcvrob_obs.png  used on input line 103.
@@ -1374,7 +1374,7 @@ Package pdftex.def Info: Imagenes/prueba_comcvrob_obs.png  used on input line 10
 LaTeX Info: Redefining \. on input line 109.
 LaTeX Info: Redefining \% on input line 109.
  [46 <./Imagenes/prueba_comcvrob.png> <./Imagenes/prueba_comcvrob_obs.png>]
-<Imagenes/robot_normal_distance.png, id=669, 1445.4pt x 697.8572pt>
+<Imagenes/robot_normal_distance.png, id=671, 1445.4pt x 697.8572pt>
 File: Imagenes/robot_normal_distance.png Graphic file (type png)
 <use Imagenes/robot_normal_distance.png>
 Package pdftex.def Info: Imagenes/robot_normal_distance.png  used on input line 127.
@@ -1382,7 +1382,7 @@ Package pdftex.def Info: Imagenes/robot_normal_distance.png  used on input line 
 LaTeX Info: Redefining \. on input line 131.
 LaTeX Info: Redefining \% on input line 131.
  [47]
-<Imagenes/robot_close_distance.png, id=678, 677.53125pt x 453.94594pt>
+<Imagenes/robot_close_distance.png, id=680, 677.53125pt x 453.94594pt>
 File: Imagenes/robot_close_distance.png Graphic file (type png)
 <use Imagenes/robot_close_distance.png>
 Package pdftex.def Info: Imagenes/robot_close_distance.png  used on input line 136.
@@ -1436,7 +1436,7 @@ LaTeX Info: Redefining \% on input line 16.
 [56]
 Missing character: There is no _ in font LinLibertineMT-tlf-ot1!
 Missing character: There is no _ in font LinLibertineMT-tlf-ot1!
-<Imagenes/qrcode.png, id=732, 293.095pt x 299.1175pt>
+<Imagenes/qrcode.png, id=734, 293.095pt x 299.1175pt>
 File: Imagenes/qrcode.png Graphic file (type png)
 <use Imagenes/qrcode.png>
 Package pdftex.def Info: Imagenes/qrcode.png  used on input line 32.
@@ -1453,7 +1453,7 @@ LaTeX Info: Redefining \% on input line 55.
 LaTeX Info: Redefining \. on input line 121.
 LaTeX Info: Redefining \% on input line 121.
  [60]
-runsystem(latexminted cleantemp  --timestamp 20261208124239 45F60523E3FA066DB6599E1954C332FF)...executed safely (allowed).
+runsystem(latexminted cleantemp  --timestamp 20261210203259 45F60523E3FA066DB6599E1954C332FF)...executed safely (allowed).
 
  (./ProcesoEmpaquetamiento.aux
 LaTeX Info: Redefining \. on input line 10.
@@ -1467,18 +1467,18 @@ Package rerunfilecheck Info: File `ProcesoEmpaquetamiento.out' has not changed.
 (rerunfilecheck)             Checksum: 048EC19B78B682225481246260B4EC19;8810.
  ) 
 Here is how much of TeX's memory you used:
- 44586 strings out of 467525
- 1061922 string characters out of 5418982
- 1672373 words of memory out of 5000000
- 72524 multiletter control sequences out of 15000+600000
+ 44590 strings out of 467525
+ 1061995 string characters out of 5418982
+ 1672414 words of memory out of 5000000
+ 72527 multiletter control sequences out of 15000+600000
  670347 words of font info for 110 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  98i,10n,123p,1403b,930s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/libertine/LinLibertineMT.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/libertine/LinLibertineT.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/libertine/LinLibertineTB.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/libertine/LinLibertineTBI.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/libertine/LinLibertineTI.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
-Output written on ProcesoEmpaquetamiento.pdf (67 pages, 16995174 bytes).
+Output written on ProcesoEmpaquetamiento.pdf (67 pages, 16995998 bytes).
 PDF statistics:
- 857 PDF objects out of 1000 (max. 8388607)
- 708 compressed objects within 8 object streams
- 185 named destinations out of 1000 (max. 500000)
+ 859 PDF objects out of 1000 (max. 8388607)
+ 710 compressed objects within 8 object streams
+ 186 named destinations out of 1000 (max. 500000)
  575 words of extra memory for PDF output out of 10000 (max. 10000000)
 
