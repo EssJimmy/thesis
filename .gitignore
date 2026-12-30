@@ -16,3 +16,8 @@ build
 dist
 realsense.egg-info
 include
+matlab/ufactory850
+matlab/installaddon.m
+matlab/smlink-r2026a-win64
+*.zip
+slprj

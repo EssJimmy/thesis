@@ -1,0 +1,409 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<SimscapeMultibodyImportXML version="2.0" xmlns="urn:mathworks:SimscapeMultibody:import" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<Created by="" on="12/28/26||20:29:06" using="Simscape Multibody Link Version 7.4" from="SolidWorks 32.5.0"/>
+<ModelUnits mass="kilogram" length="meter"/>
+<DataUnits mass="kilogram" length="meter"/>
+<RootAssembly name="FX85_M" uid="FX85_M" version="273">
+<AssemblyFile name="FX85_M.SLDASM" type="SolidWorks Assembly"/>
+<InstanceTree>
+<Instance name="FX85_P02-1" uid="FX85_P02-1" entityUid="FX85_P02*:*??">
+<Transform>
+<Rotation>0 0 1 1.2246467991473539e-16 1 0 -1 1.2246467991473539e-16 0</Rotation>
+<Translation>0.017806395276282493 0.47848014806490358 0.064604297148794509</Translation>
+</Transform>
+</Instance>
+<Instance name="FX85_P05-1" uid="FX85_P05-1" entityUid="FX85_P05*:*??">
+<Transform>
+<Rotation>1 1.1247625464715024e-12 1.017949417470346e-16 -1.1247625464715024e-12 1 -2.8693099591939747e-14 -1.017949417793075e-16 2.8693099591939633e-14 1</Rotation>
+<Translation>0.037806395276178593 0.61573687308634417 -0.085372033373103187</Translation>
+</Transform>
+</Instance>
+<Instance name="FX85_P03-1" uid="FX85_P03-1" entityUid="FX85_P03*:*??">
+<Transform>
+<Rotation>0 1.0000000000000003e-15 -1 -1.1087127811644605e-12 -1 -1.0000000000000003e-15 -1 1.1087127811644605e-12 0</Rotation>
+<Translation>0.053056395276282385 0.47848014806490341 0.06460429714922751</Translation>
+</Transform>
+</Instance>
+<Instance name="FX85_P01-1" uid="FX85_P01-1" grounded="true" entityUid="FX85_P01*:*??">
+<Transform>
+<Rotation>-0.14391535761073357 1.1135174594860823e-16 0.9895900008810592 1.164201420509362e-16 1 0 -0.9895900008810592 1.0145102074877294e-16 -0.14391535761073357</Rotation>
+<Translation>0 0 0</Translation>
+</Transform>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="0.88" g="0.88" b="0.88" a="1"/>
+<Emissive r="0.20999999999999999" g="0.20999999999999999" b="0.20999999999999999" a="1"/>
+<Shininess>0.20999999999999999</Shininess>
+</VisualProperties>
+</Instance>
+<Instance name="FX85_P04-1" uid="FX85_P04-1" entityUid="FX85_P04*:*??">
+<Transform>
+<Rotation>0 -9.9999999999999909e-16 1 3.6751783587152353e-15 1 9.9999999999999909e-16 -1 3.6751783587152353e-15 0</Rotation>
+<Translation>0.0078063952762821194 0.74348687308629335 -0.08537203337815949</Translation>
+</Transform>
+</Instance>
+<Instance name="FX85_P06-1" uid="FX85_P06-1" entityUid="FX85_P06*:*??">
+<Transform>
+<Rotation>1 1.0179494176740048e-16 -1.2496403627169022e-12 -1.249640362716902e-12 0 -1.0000000000000002 -1.0179494176729337e-16 1.0000000000000002 0</Rotation>
+<Translation>-0.012943604724059084 0.44273687308640775 -0.085372033373108155</Translation>
+</Transform>
+</Instance>
+<Instance name="FX85_P07-1" uid="FX85_P07-1" entityUid="FX85_P07*:*??">
+<Transform>
+<Rotation>1 -7.1193051454087456e-14 1.2496403627169024e-12 -1.2496403627169024e-12 0 1 -7.119305145408887e-14 -1 0</Rotation>
+<Translation>0.03755639527582845 0.3527368730863446 -0.085372033373108155</Translation>
+</Transform>
+</Instance>
+</InstanceTree>
+<Constraints>
+<Concentric name="??1">
+<ConstraintGeometry geomType="cylinder">
+<InstancePath>
+<Uid>FX85_P01-1</Uid>
+</InstancePath>
+<Position>-0.069372687368554675 0.26448014806490383 0.028115280207407185</Position>
+<Axis>0 1 -1.1321676264496999e-16</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="cylinder">
+<InstancePath>
+<Uid>FX85_P02-1</Uid>
+</InstancePath>
+<Position>0 -0.16500000000000004 0.019999999999999997</Position>
+<Axis>0 -1 0</Axis>
+</ConstraintGeometry>
+</Concentric>
+<Distance name="??1">
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>FX85_P01-1</Uid>
+</InstancePath>
+<Position>-0.11529859192963765 0.29973014806490367 -0.010495745293688991</Position>
+<Axis>0 1 -1.1102230246251547e-16</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>FX85_P02-1</Uid>
+</InstancePath>
+<Position>0 -0.17849999999999999 0.019999999999999997</Position>
+<Axis>0 -1 0</Axis>
+</ConstraintGeometry>
+</Distance>
+<Parallel name="??2">
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>FX85_P01-1</Uid>
+</InstancePath>
+<Position>-0.12330716652525935 0 -0.017932471984002885</Position>
+<Axis>-0.9895900008810592 0 -0.14391535761073368</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>FX85_M</Uid>
+</InstancePath>
+<Position>0 0 0</Position>
+<Axis>0 0 1</Axis>
+</ConstraintGeometry>
+</Parallel>
+<Concentric name="??2">
+<ConstraintGeometry geomType="circle">
+<InstancePath>
+<Uid>FX85_P02-1</Uid>
+</InstancePath>
+<Position>0 -2.2204460492503131e-16 0.034500000000000003</Position>
+<Axis>0 0 1</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="circle">
+<InstancePath>
+<Uid>FX85_P03-1</Uid>
+</InstancePath>
+<Position>4.3300085739161887e-13 0 0</Position>
+<Axis>0 0 1</Axis>
+</ConstraintGeometry>
+</Concentric>
+<Distance name="??2">
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>FX85_P03-1</Uid>
+</InstancePath>
+<Position>0 0 0</Position>
+<Axis>0 0 1</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>FX85_P02-1</Uid>
+</InstancePath>
+<Position>-6.106226635438361e-16 -2.2204460492503131e-16 0.035000000000000003</Position>
+<Axis>0 0 1</Axis>
+</ConstraintGeometry>
+</Distance>
+<Concentric name="??3">
+<ConstraintGeometry geomType="circle">
+<InstancePath>
+<Uid>FX85_P03-1</Uid>
+</InstancePath>
+<Position>5.2735593669694936e-16 -0.39000000000000001 0.044499999999999998</Position>
+<Axis>0 0 -1</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="circle">
+<InstancePath>
+<Uid>FX85_P04-1</Uid>
+</InstancePath>
+<Position>-0.14997633052695364 0.12499327497861046 0</Position>
+<Axis>0 0 1</Axis>
+</ConstraintGeometry>
+</Concentric>
+<Distance name="??3">
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>FX85_P04-1</Uid>
+</InstancePath>
+<Position>0 0 0</Position>
+<Axis>0 0 1</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>FX85_P03-1</Uid>
+</InstancePath>
+<Position>0 -0.39000000000000001 0.044999999999999998</Position>
+<Axis>0 0 1</Axis>
+</ConstraintGeometry>
+</Distance>
+<Concentric name="??4">
+<ConstraintGeometry geomType="circle">
+<InstancePath>
+<Uid>FX85_P04-1</Uid>
+</InstancePath>
+<Position>-1.2490009027033011e-16 -0.034500000000000086 0.030000000000000002</Position>
+<Axis>3.6236445942626523e-15 1 0</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="circle">
+<InstancePath>
+<Uid>FX85_P05-1</Uid>
+</InstancePath>
+<Position>-9.9226182825873366e-16 0.092999999999949345 -5.0589255007338352e-12</Position>
+<Axis>-1.1252737127520001e-12 1 -2.8389295746300001e-14</Axis>
+</ConstraintGeometry>
+</Concentric>
+<Distance name="??4">
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>FX85_P04-1</Uid>
+</InstancePath>
+<Position>-1.2490009027033011e-16 -0.034499999999999975 0.030000000000000002</Position>
+<Axis>-3.4914813388431353e-15 -1 0</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>FX85_P05-1</Uid>
+</InstancePath>
+<Position>0.045000000000000012 0.092999999999999972 0</Position>
+<Axis>-1.1252737127520001e-12 1 -2.8389295746300001e-14</Axis>
+</ConstraintGeometry>
+</Distance>
+<Concentric name="??5">
+<ConstraintGeometry geomType="circle">
+<InstancePath>
+<Uid>FX85_P05-1</Uid>
+</InstancePath>
+<Position>-0.051000000000043087 -0.17299999999999344 0</Position>
+<Axis>-1 1.2487781624540002e-13 0</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="circle">
+<InstancePath>
+<Uid>FX85_P06-1</Uid>
+</InstancePath>
+<Position>0 0 0</Position>
+<Axis>-1 0 0</Axis>
+</ConstraintGeometry>
+</Concentric>
+<Distance name="??5">
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>FX85_P05-1</Uid>
+</InstancePath>
+<Position>-0.051000000000043087 -0.17299999999999349 0</Position>
+<Axis>1 -1.2487781624540002e-13 0</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>FX85_P06-1</Uid>
+</InstancePath>
+<Position>0 0.019000000000000003 0.019000000000000017</Position>
+<Axis>-1 0 0</Axis>
+</ConstraintGeometry>
+</Distance>
+<Concentric name="??6">
+<ConstraintGeometry geomType="circle">
+<InstancePath>
+<Uid>FX85_P06-1</Uid>
+</InstancePath>
+<Position>0.05050000000000001 0 0.059400000000000064</Position>
+<Axis>0 0 -1.0000000000000002</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="circle">
+<InstancePath>
+<Uid>FX85_P07-1</Uid>
+</InstancePath>
+<Position>0 0 0.030000000000000027</Position>
+<Axis>0 0 1</Axis>
+</ConstraintGeometry>
+</Concentric>
+<Distance name="??6">
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>FX85_P07-1</Uid>
+</InstancePath>
+<Position>0 0 0.030000000000000027</Position>
+<Axis>0 0 1</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>FX85_P06-1</Uid>
+</InstancePath>
+<Position>0.05050000000000001 0 0.059400000000000064</Position>
+<Axis>0 0 1.0000000000000002</Axis>
+</ConstraintGeometry>
+</Distance>
+<Parallel name="??3">
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>FX85_P01-1</Uid>
+</InstancePath>
+<Position>-0.069372687368554675 0.11448014806490384 0.028115280207407202</Position>
+<Axis>0 -1 1.1321676264496999e-16</Axis>
+</ConstraintGeometry>
+<ConstraintGeometry geomType="plane">
+<InstancePath>
+<Uid>FX85_M</Uid>
+</InstancePath>
+<Position>0 0 0</Position>
+<Axis>0 1 0</Axis>
+</ConstraintGeometry>
+</Parallel>
+</Constraints>
+</RootAssembly>
+<Assemblies>
+</Assemblies>
+<Parts>
+<Part name="FX85_P01" uid="FX85_P01*:*??" version="164">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<PartFile name="FX85_P01.sldprt" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>2.2693442915045767</Mass>
+<CenterOfMass>-0.069902082593054388 0.20033800792192857 0.02802454385140471</CenterOfMass>
+<Inertia>0.0095755022184656549 0.0048914759896834525 0.0096375216247496769 -1.0957115286837555e-05 -1.2539768001838462e-05 -6.612240594075989e-05</Inertia>
+</MassProperties>
+<GeometryFile name="FX85_P01_??_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="0.88" g="0.88" b="0.88" a="1"/>
+<Emissive r="0.20999999999999999" g="0.20999999999999999" b="0.20999999999999999" a="1"/>
+<Shininess>0.20999999999999999</Shininess>
+</VisualProperties>
+</Part>
+<Part name="FX85_P02" uid="FX85_P02*:*??" version="142">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<PartFile name="FX85_P02.sldprt" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>2.5825261675589553</Mass>
+<CenterOfMass>6.0001641246679012e-07 -0.055882095528437377 -0.01415568845724295</CenterOfMass>
+<Inertia>0.016124797176815482 0.0062767218857986227 0.014470384002542682 0.0032273247437931392 7.0614027100759099e-09 7.8187698685646237e-07</Inertia>
+</MassProperties>
+<GeometryFile name="FX85_P02_??_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="0.88" g="0.88" b="0.88" a="1"/>
+<Emissive r="0.20999999999999999" g="0.20999999999999999" b="0.20999999999999999" a="1"/>
+<Shininess>0.20999999999999999</Shininess>
+</VisualProperties>
+</Part>
+<Part name="FX85_P03" uid="FX85_P03*:*??" version="146">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<PartFile name="FX85_P03.sldprt" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>3.9263367618453819</Mass>
+<CenterOfMass>6.0136887957273555e-05 -0.2030571352262765 -0.016977277883017103</CenterOfMass>
+<Inertia>0.091941295164658016 0.007522282033046882 0.089851438387289081 0.0041865773777173708 3.5595470849604618e-06 -2.6353906664567395e-05</Inertia>
+</MassProperties>
+<GeometryFile name="FX85_P03_??_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="0.88" g="0.88" b="0.88" a="1"/>
+<Emissive r="0.20999999999999999" g="0.20999999999999999" b="0.20999999999999999" a="1"/>
+<Shininess>0.20999999999999999</Shininess>
+</VisualProperties>
+</Part>
+<Part name="FX85_P04" uid="FX85_P04*:*??" version="144">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<PartFile name="FX85_P04.sldprt" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>1.939470513042588</Mass>
+<CenterOfMass>-0.06364982441676445 0.07665722586285284 0.00054223924629840119</CenterOfMass>
+<Inertia>0.0080019918213149882 0.011528143095342679 0.013891446632542302 0.0023324032612829369 -0.0037976217865887834 0.0048439802069884328</Inertia>
+</MassProperties>
+<GeometryFile name="FX85_P04_??_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="0.88" g="0.88" b="0.88" a="1"/>
+<Emissive r="0.20999999999999999" g="0.20999999999999999" b="0.20999999999999999" a="1"/>
+<Shininess>0.20999999999999999</Shininess>
+</VisualProperties>
+</Part>
+<Part name="FX85_P05" uid="FX85_P05*:*??" version="144">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<PartFile name="FX85_P05.sldprt" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>1.4856464190444767</Mass>
+<CenterOfMass>-0.031960186681736655 -0.036828300703957761 5.1470551640696039e-07</CenterOfMass>
+<Inertia>0.011289787462691778 0.0033798781570560012 0.013324233679335966 4.3188675079649531e-07 1.5132356095328127e-07 -0.0042373625357623691</Inertia>
+</MassProperties>
+<GeometryFile name="FX85_P05_??_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="0.88" g="0.88" b="0.88" a="1"/>
+<Emissive r="0.20999999999999999" g="0.20999999999999999" b="0.20999999999999999" a="1"/>
+<Shininess>0.20999999999999999</Shininess>
+</VisualProperties>
+</Part>
+<Part name="FX85_P06" uid="FX85_P06*:*??" version="144">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<PartFile name="FX85_P06.sldprt" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.78945142079624098</Mass>
+<CenterOfMass>0.046841701035733832 1.1060627954929257e-08 -0.0050556311837471049</CenterOfMass>
+<Inertia>0.001393832173120594 0.0014671573904917357 0.00078075483017604112 -5.3312342071610482e-09 1.4601761665624975e-05 1.3514740349209869e-09</Inertia>
+</MassProperties>
+<GeometryFile name="FX85_P06_??_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="0.88" g="0.88" b="0.88" a="1"/>
+<Emissive r="0.20999999999999999" g="0.20999999999999999" b="0.20999999999999999" a="1"/>
+<Shininess>0.20999999999999999</Shininess>
+</VisualProperties>
+</Part>
+<Part name="FX85_P07" uid="FX85_P07*:*??" version="142">
+<ModelUnits mass="kilogram" length="millimeter"/>
+<PartFile name="FX85_P07.sldprt" type="SolidWorks Part"/>
+<MassProperties>
+<Mass>0.14189519036904399</Mass>
+<CenterOfMass>0.00063931278069420336 -4.7137332009809496e-05 0.016773451179515043</CenterOfMass>
+<Inertia>7.0063426998719623e-05 6.7661496785058797e-05 0.00012020944881106253 8.285855145397911e-09 2.9823025744410068e-08 -2.7723657946832573e-07</Inertia>
+</MassProperties>
+<GeometryFile name="FX85_P07_??_sldprt.STEP" type="STEP"/>
+<VisualProperties>
+<Ambient r="1" g="1" b="1" a="1"/>
+<Diffuse r="1" g="1" b="1" a="1"/>
+<Specular r="0.88" g="0.88" b="0.88" a="1"/>
+<Emissive r="0.20999999999999999" g="0.20999999999999999" b="0.20999999999999999" a="1"/>
+<Shininess>0.20999999999999999</Shininess>
+</VisualProperties>
+</Part>
+</Parts>
+</SimscapeMultibodyImportXML>
